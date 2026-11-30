@@ -4,6 +4,7 @@ import { works } from "@/lib/constants";
 import Media from "@/components/sections/archive/Media";
 import Lines from "@/components/sections/archive/Lines";
 import { TurnLink } from "./Icons";
+import CursorViewButton from "./CursorViewButton";
 import { h } from "./styles";
 
 const intro = [
@@ -39,7 +40,7 @@ export default function ArchiveSection() {
           <div className="px-24 pt-32 md:border-r md:px-40 md:py-48 xl:px-0 xl:pt-73 xl:pb-74 xl:pl-152">
             {/* full width below xl: w-fit collapsed it to 0px there (the image has no
                 intrinsic width), so the photo was invisible on phone / tablet */}
-            <Link href={work.href} aria-label={work.title} className="block w-full xl:w-fit">
+            <Link href={work.href} aria-label={work.title} className="group relative block w-full pointer-fine:cursor-none xl:w-fit">
 
               <Media
                 media={{ src: work.image, alt: work.title }}
@@ -47,6 +48,7 @@ export default function ArchiveSection() {
                 className="aspect-[692/490] h-auto xl:aspect-auto xl:h-490 xl:w-692"
                 sizes="(max-width: 767px) 100vw, 40vw"
               />
+              <CursorViewButton />
             </Link>
           </div>
 
