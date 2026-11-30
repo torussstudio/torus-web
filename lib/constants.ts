@@ -917,12 +917,12 @@ export const tsaSensory = {
     alt: "People gathered in a warm interior",
   } as ArchiveMedia,
   images: [
-    { src: "/optimized/DSCF2603-ef2beecbfd1a.avif", alt: "TSA product packaging", width: 3632, height: 4541 },
-    { src: "/optimized/DSCF2671-326d6ff58b4b.avif", alt: "TSA product and freshness details", width: 4160, height: 6240 },
-    { src: "/optimized/DSCF2721-cd994f8ed376.avif", alt: "TSA product close-up", width: 6240, height: 4160 },
-    { src: "/optimized/DSCF2653-e0d334dd9cd2.avif", alt: "TSA products in the lab", width: 4124, height: 6186 },
-    { src: "/optimized/DSCF2606-8547cb4e0a37.avif", alt: "TSA product label and packaging", width: 3860, height: 4825 },
-    { src: "/optimized/DSCF2674-45429a4e1af5.avif", alt: "TSA product preparation", width: 6240, height: 4160 },
+    { src: "/optimized/DSCF2603-9072c0a27182.avif", alt: "TSA product packaging", width: 3632, height: 4541 },
+    { src: "/optimized/DSCF2671-a61904f0e55f.avif", alt: "TSA product and freshness details", width: 4160, height: 6240 },
+    { src: "/optimized/DSCF2721-aef591f20c11.avif", alt: "TSA product close-up", width: 6240, height: 4160 },
+    { src: "/optimized/DSCF2653-1ab93bd75f47.avif", alt: "TSA products in the lab", width: 4124, height: 6186 },
+    { src: "/optimized/DSCF2606-e1c9dedcd2bf.avif", alt: "TSA product label and packaging", width: 3860, height: 4825 },
+    { src: "/optimized/DSCF2674-30aec129e78e.avif", alt: "TSA product preparation", width: 6240, height: 4160 },
   ] as (ArchiveMedia & { width: number; height: number })[],
 };
 

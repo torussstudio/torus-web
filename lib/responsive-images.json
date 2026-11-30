@@ -511,54 +511,6 @@
     "1280": "/responsive/sensory-team-37883a799c30-1280.avif",
     "1920": "/responsive/sensory-team-37883a799c30-1920.avif"
   },
-  "/optimized/DSCF2603-ef2beecbfd1a.avif": {
-    "256": "/responsive/DSCF2603-ef2beecbfd1a-ef2beecbfd1a-256.avif",
-    "480": "/responsive/DSCF2603-ef2beecbfd1a-ef2beecbfd1a-480.avif",
-    "640": "/responsive/DSCF2603-ef2beecbfd1a-ef2beecbfd1a-640.avif",
-    "960": "/responsive/DSCF2603-ef2beecbfd1a-ef2beecbfd1a-960.avif",
-    "1280": "/responsive/DSCF2603-ef2beecbfd1a-ef2beecbfd1a-1280.avif",
-    "1920": "/optimized/DSCF2603-ef2beecbfd1a.avif"
-  },
-  "/optimized/DSCF2671-326d6ff58b4b.avif": {
-    "256": "/responsive/DSCF2671-326d6ff58b4b-326d6ff58b4b-256.avif",
-    "480": "/responsive/DSCF2671-326d6ff58b4b-326d6ff58b4b-480.avif",
-    "640": "/responsive/DSCF2671-326d6ff58b4b-326d6ff58b4b-640.avif",
-    "960": "/responsive/DSCF2671-326d6ff58b4b-326d6ff58b4b-960.avif",
-    "1280": "/responsive/DSCF2671-326d6ff58b4b-326d6ff58b4b-1280.avif",
-    "1920": "/optimized/DSCF2671-326d6ff58b4b.avif"
-  },
-  "/optimized/DSCF2721-cd994f8ed376.avif": {
-    "256": "/responsive/DSCF2721-cd994f8ed376-cd994f8ed376-256.avif",
-    "480": "/responsive/DSCF2721-cd994f8ed376-cd994f8ed376-480.avif",
-    "640": "/responsive/DSCF2721-cd994f8ed376-cd994f8ed376-640.avif",
-    "960": "/responsive/DSCF2721-cd994f8ed376-cd994f8ed376-960.avif",
-    "1280": "/responsive/DSCF2721-cd994f8ed376-cd994f8ed376-1280.avif",
-    "1920": "/optimized/DSCF2721-cd994f8ed376.avif"
-  },
-  "/optimized/DSCF2653-e0d334dd9cd2.avif": {
-    "256": "/responsive/DSCF2653-e0d334dd9cd2-e0d334dd9cd2-256.avif",
-    "480": "/responsive/DSCF2653-e0d334dd9cd2-e0d334dd9cd2-480.avif",
-    "640": "/responsive/DSCF2653-e0d334dd9cd2-e0d334dd9cd2-640.avif",
-    "960": "/responsive/DSCF2653-e0d334dd9cd2-e0d334dd9cd2-960.avif",
-    "1280": "/responsive/DSCF2653-e0d334dd9cd2-e0d334dd9cd2-1280.avif",
-    "1920": "/optimized/DSCF2653-e0d334dd9cd2.avif"
-  },
-  "/optimized/DSCF2606-8547cb4e0a37.avif": {
-    "256": "/responsive/DSCF2606-8547cb4e0a37-8547cb4e0a37-256.avif",
-    "480": "/responsive/DSCF2606-8547cb4e0a37-8547cb4e0a37-480.avif",
-    "640": "/responsive/DSCF2606-8547cb4e0a37-8547cb4e0a37-640.avif",
-    "960": "/responsive/DSCF2606-8547cb4e0a37-8547cb4e0a37-960.avif",
-    "1280": "/responsive/DSCF2606-8547cb4e0a37-8547cb4e0a37-1280.avif",
-    "1920": "/optimized/DSCF2606-8547cb4e0a37.avif"
-  },
-  "/optimized/DSCF2674-45429a4e1af5.avif": {
-    "256": "/responsive/DSCF2674-45429a4e1af5-45429a4e1af5-256.avif",
-    "480": "/responsive/DSCF2674-45429a4e1af5-45429a4e1af5-480.avif",
-    "640": "/responsive/DSCF2674-45429a4e1af5-45429a4e1af5-640.avif",
-    "960": "/responsive/DSCF2674-45429a4e1af5-45429a4e1af5-960.avif",
-    "1280": "/responsive/DSCF2674-45429a4e1af5-45429a4e1af5-1280.avif",
-    "1920": "/optimized/DSCF2674-45429a4e1af5.avif"
-  },
   "/optimized/3in1-20-5fea5e33e3f7.avif": {
     "256": "/responsive/3in1-20-5fea5e33e3f7-5fea5e33e3f7-256.avif",
     "480": "/responsive/3in1-20-5fea5e33e3f7-5fea5e33e3f7-480.avif",
@@ -1238,5 +1190,53 @@
     "960": "/responsive/digital-website-screens-7d576a015a91-960.avif",
     "1280": "/responsive/digital-website-screens-7d576a015a91-1280.avif",
     "1920": "/optimized/digital-website-screens.avif"
+  },
+  "/optimized/DSCF2603-9072c0a27182.avif": {
+    "256": "/responsive/DSCF2603-9072c0a27182-9072c0a27182-256.avif",
+    "480": "/responsive/DSCF2603-9072c0a27182-9072c0a27182-480.avif",
+    "640": "/responsive/DSCF2603-9072c0a27182-9072c0a27182-640.avif",
+    "960": "/responsive/DSCF2603-9072c0a27182-9072c0a27182-960.avif",
+    "1280": "/responsive/DSCF2603-9072c0a27182-9072c0a27182-1280.avif",
+    "1920": "/optimized/DSCF2603-9072c0a27182.avif"
+  },
+  "/optimized/DSCF2671-a61904f0e55f.avif": {
+    "256": "/responsive/DSCF2671-a61904f0e55f-a61904f0e55f-256.avif",
+    "480": "/responsive/DSCF2671-a61904f0e55f-a61904f0e55f-480.avif",
+    "640": "/responsive/DSCF2671-a61904f0e55f-a61904f0e55f-640.avif",
+    "960": "/responsive/DSCF2671-a61904f0e55f-a61904f0e55f-960.avif",
+    "1280": "/responsive/DSCF2671-a61904f0e55f-a61904f0e55f-1280.avif",
+    "1920": "/optimized/DSCF2671-a61904f0e55f.avif"
+  },
+  "/optimized/DSCF2721-aef591f20c11.avif": {
+    "256": "/responsive/DSCF2721-aef591f20c11-aef591f20c11-256.avif",
+    "480": "/responsive/DSCF2721-aef591f20c11-aef591f20c11-480.avif",
+    "640": "/responsive/DSCF2721-aef591f20c11-aef591f20c11-640.avif",
+    "960": "/responsive/DSCF2721-aef591f20c11-aef591f20c11-960.avif",
+    "1280": "/responsive/DSCF2721-aef591f20c11-aef591f20c11-1280.avif",
+    "1920": "/optimized/DSCF2721-aef591f20c11.avif"
+  },
+  "/optimized/DSCF2653-1ab93bd75f47.avif": {
+    "256": "/responsive/DSCF2653-1ab93bd75f47-1ab93bd75f47-256.avif",
+    "480": "/responsive/DSCF2653-1ab93bd75f47-1ab93bd75f47-480.avif",
+    "640": "/responsive/DSCF2653-1ab93bd75f47-1ab93bd75f47-640.avif",
+    "960": "/responsive/DSCF2653-1ab93bd75f47-1ab93bd75f47-960.avif",
+    "1280": "/responsive/DSCF2653-1ab93bd75f47-1ab93bd75f47-1280.avif",
+    "1920": "/optimized/DSCF2653-1ab93bd75f47.avif"
+  },
+  "/optimized/DSCF2606-e1c9dedcd2bf.avif": {
+    "256": "/responsive/DSCF2606-e1c9dedcd2bf-e1c9dedcd2bf-256.avif",
+    "480": "/responsive/DSCF2606-e1c9dedcd2bf-e1c9dedcd2bf-480.avif",
+    "640": "/responsive/DSCF2606-e1c9dedcd2bf-e1c9dedcd2bf-640.avif",
+    "960": "/responsive/DSCF2606-e1c9dedcd2bf-e1c9dedcd2bf-960.avif",
+    "1280": "/responsive/DSCF2606-e1c9dedcd2bf-e1c9dedcd2bf-1280.avif",
+    "1920": "/optimized/DSCF2606-e1c9dedcd2bf.avif"
+  },
+  "/optimized/DSCF2674-30aec129e78e.avif": {
+    "256": "/responsive/DSCF2674-30aec129e78e-30aec129e78e-256.avif",
+    "480": "/responsive/DSCF2674-30aec129e78e-30aec129e78e-480.avif",
+    "640": "/responsive/DSCF2674-30aec129e78e-30aec129e78e-640.avif",
+    "960": "/responsive/DSCF2674-30aec129e78e-30aec129e78e-960.avif",
+    "1280": "/responsive/DSCF2674-30aec129e78e-30aec129e78e-1280.avif",
+    "1920": "/optimized/DSCF2674-30aec129e78e.avif"
   }
 }

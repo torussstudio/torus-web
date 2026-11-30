@@ -9,6 +9,11 @@ import { t } from "./styles";
 
 const COPIES = 3;
 
+// rendered slide width = slide height (420 / 460 / up to 691px) x photo ratio.
+// A fixed value here made wide photos load a small file and look pixelated.
+const slideSizes = (ratio: number) =>
+  `(max-width: 767px) ${Math.ceil(420 * ratio)}px, (max-width: 1279px) ${Math.ceil(460 * ratio)}px, ${Math.ceil(691 * ratio)}px`;
+
 export default function LoopingImageCarousel({ items }: { items: (ArchiveMedia & { width: number; height: number })[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -123,13 +128,15 @@ export default function LoopingImageCarousel({ items }: { items: (ArchiveMedia &
         aria-label="TSA freshness and product images"
         className="flex gap-12 overflow-x-auto scroll-smooth px-16 [scrollbar-width:none] md:gap-16 md:px-24 xl:gap-24 xl:px-51 [&::-webkit-scrollbar]:hidden"
       >
+        {/* desktop: slides shrink on short screens so the carousel and arrows fit in one view
+            (213 = logo bar 81 + carousel padding, gap and arrows 132, in design px) */}
         {loop.map((image, index) => (
           <div
             key={`${index}-${image.src}`}
             aria-hidden={index < n || index >= 2 * n ? true : undefined}
             aria-roledescription="slide"
             aria-label={`${(index % n) + 1} of ${n}`}
-            className="h-[420px] shrink-0 md:h-[460px] xl:h-[691px]"
+            className="h-[420px] shrink-0 md:h-[460px] xl:h-[clamp(360px,calc(100svh_-_var(--spacing)*213),691px)]"
             style={{ aspectRatio: `${image.width} / ${image.height}` }}
           >
             <Media
@@ -137,7 +144,7 @@ export default function LoopingImageCarousel({ items }: { items: (ArchiveMedia &
               fit="cover"
               position="top"
               className="bg-[var(--page-paper)]"
-              sizes="(max-width: 767px) 85vw, (max-width: 1279px) 363px, 545px"
+              sizes={slideSizes(image.width / image.height)}
             />
           </div>
         ))}

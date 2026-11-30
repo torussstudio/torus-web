@@ -9,6 +9,13 @@ import { t } from "./styles";
 const motion =
   "transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 
+/** wrap only between disciplines: "Content Strategy" stays whole, slashes end a line */
+const categoryLine = (category: string) =>
+  category
+    .split(" / ")
+    .map((part) => part.replace(/ /g, "\u00a0"))
+    .join("\u00a0/ ");
+
 export default function NextProjectSection({
   items,
   allHref,
@@ -49,7 +56,8 @@ export default function NextProjectSection({
               className={cn(
                 t.body,
                 motion,
-                "[grid-area:meta] md:[grid-area:auto] xl:group-hover:-translate-x-6 xl:group-focus-visible:-translate-x-6",
+                // the right padding is the room the thumbnail slides into on hover
+                "[grid-area:meta] md:[grid-area:auto] xl:pr-64 xl:group-hover:-translate-x-6 xl:group-focus-visible:-translate-x-6",
               )}
             >
               <span className="flex items-center gap-14 uppercase xl:gap-34">
@@ -57,7 +65,7 @@ export default function NextProjectSection({
                 <i aria-hidden="true" className="size-5 bg-[#38362e] xl:size-[max(5px,calc(var(--spacing)*8))]" />
                 <span>{item.country}</span>
               </span>
-              <span className="mt-4 block xl:mt-18">{item.category}</span>
+              <span className="mt-4 block xl:mt-18">{categoryLine(item.category)}</span>
             </span>
 
             <Media

@@ -128,7 +128,7 @@ export default function Footer({
           <div
             role="img"
             aria-label="Toruss Studio"
-            className="aspect-[3669/222] w-full bg-[#e3d6ba] [mask-image:url('/images/toruss-studio-wordmark.png')] [mask-repeat:no-repeat] [mask-size:100%_100%] xl:w-1633"
+            className="aspect-[3669/222] w-full bg-[#9e9e9e] [mask-image:url('/images/toruss-studio-wordmark.png')] [mask-repeat:no-repeat] [mask-size:100%_100%] xl:w-1633"
           />
         </div>
       </div>
