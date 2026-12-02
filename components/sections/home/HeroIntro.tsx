@@ -45,7 +45,8 @@ export default function HeroIntro() {
         // The animation still completes when browser storage is disabled.
       }
     };
-    if (introSeen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // a link straight to a section (/#selected-archive) also skips the intro
+    if (introSeen || window.location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       cover.style.display = "none";
       markIntroSeen();
       return;

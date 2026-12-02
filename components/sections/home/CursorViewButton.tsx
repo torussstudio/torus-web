@@ -99,8 +99,8 @@ export default function CursorViewButton() {
   return (
     <span ref={ref} aria-hidden="true" className="group/cursor pointer-events-none absolute top-0 left-0 z-10">
       {/* inner span centres on the cursor and handles show / hide */}
-      <span className="absolute top-0 left-0 inline-flex -translate-x-1/2 -translate-y-1/2 scale-75 items-center gap-7 bg-[#f9f5ec] px-14 py-8 text-[12px] leading-[1.3] tracking-[0.05em] whitespace-nowrap text-[#3da32e] uppercase opacity-0 shadow-[0_10px_28px_rgba(0,0,0,0.18)] transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[show=true]/cursor:scale-100 group-data-[show=true]/cursor:opacity-100 motion-reduce:transition-none xl:gap-8 xl:px-18 xl:py-10 xl:text-[length:max(12px,calc(var(--spacing)*17))]">
-        <HiArrowTurnDownRight className="-mt-4 size-12 xl:size-[max(12px,calc(var(--spacing)*16))]" />
+      <span className="absolute top-0 left-0 inline-flex -translate-x-1/2 -translate-y-1/2 scale-75 items-center gap-6 bg-[#f9f5ec] px-10 py-6 text-[11px] leading-[1.3] tracking-[0.05em] whitespace-nowrap text-[#3da32e] uppercase opacity-0 shadow-[0_10px_28px_rgba(0,0,0,0.18)] transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[show=true]/cursor:scale-100 group-data-[show=true]/cursor:opacity-100 motion-reduce:transition-none xl:gap-6 xl:px-12 xl:py-7 xl:text-[length:max(11px,calc(var(--spacing)*14))]">
+        <HiArrowTurnDownRight className="-mt-3 size-11 xl:size-[max(11px,calc(var(--spacing)*13))]" />
         View project
       </span>
     </span>

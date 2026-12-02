@@ -3,6 +3,7 @@ import "./globals.css";
 
 import { heading, body, nav } from "./fonts";
 import SmoothScrollLoader from "@/components/common/SmoothScrollLoader";
+import MediaLoading from "@/components/common/MediaLoading";
 
 export const metadata: Metadata = {
   title: "Toruss",
@@ -22,6 +23,7 @@ export default function RootLayout({
     >
       <body>
         <SmoothScrollLoader />
+        <MediaLoading />
         {children}
       </body>
     </html>

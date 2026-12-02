@@ -1,54 +1,38 @@
-// import Footer from "@/components/common/Footer";
-// import Navbar from "@/components/common/Navbar";
-// import CultureSection from "@/components/sections/studio/Culturesection";
-// import StudioArchives from "@/components/sections/studio/Studioarchives";
-// import StudioClosing from "@/components/sections/studio/Studioclosing";
-// import StudioExpressions from "@/components/sections/studio/Studioexpressions";
-// import StudioHero from "@/components/sections/studio/Studiohero";
-// import StudioHowWeThink from "@/components/sections/studio/Studiohowwethink";
-// import StudioIntro from "@/components/sections/studio/StudioIntro";
-// import StudioStory from "@/components/sections/studio/Studiostory";
-// import WhatWeValue from "@/components/sections/studio/Whatwevalue";
-// import WhyIntentionallySmall from "@/components/sections/studio/WhyIntentionallySmall";
-
-
-
-// export const metadata = {
-//   title: "Studio | Toruss",
-//   description:
-//     "Toruss is a multidimensional studio shaping brands, culture, and creative expression.",
-// };
-
-// export default function StudioPage() {
-//   return (
-//     <main>
-//         <Navbar/>
-//       <StudioHero />
-//       <StudioStory />
-//       <StudioExpressions />
-//       <StudioHowWeThink />
-//       <CultureSection />
-//       <WhyIntentionallySmall />
-//       <StudioArchives />
-//       <WhatWeValue />
-//       <StudioIntro />
-//       <StudioClosing />
-//       <Footer />
-//     </main>
-//   );
-// }
-
-
+import type { Metadata } from "next";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
+import ArchiveReveal from "@/components/sections/archive/ArchiveReveal";
+import StudioHero from "@/components/sections/studio/about/StudioHero";
+import StudioStory from "@/components/sections/studio/about/StudioStory";
+import StudioPractice from "@/components/sections/studio/about/StudioPractice";
+import StudioSpaces from "@/components/sections/home/Artwork";
+import StudioPlace from "@/components/sections/studio/about/StudioPlace";
+import StudioPeople from "@/components/sections/studio/about/StudioPeople";
+import StudioAhead from "@/components/sections/studio/about/StudioAhead";
+import StudioClosing from "@/components/sections/studio/about/StudioClosing";
+import StudioFx from "@/components/sections/studio/about/StudioFx";
+
+export const metadata: Metadata = {
+  title: "Studio — Toruss",
+  description: "An independent multidisciplinary creative studio from Palakkad, Kerala.",
+};
 
 export default function StudioPage() {
   return (
     <main>
       <Navbar />
 
-      {/* page content goes here */}
-      <div></div>
+      <ArchiveReveal>
+        <StudioHero />
+        <StudioStory />
+        <StudioSpaces />
+        <StudioPractice />
+        <StudioPlace />
+        <StudioPeople />
+        <StudioAhead />
+        <StudioClosing />
+        <StudioFx />
+      </ArchiveReveal>
 
       <Footer />
     </main>

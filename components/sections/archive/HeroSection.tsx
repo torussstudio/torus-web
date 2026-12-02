@@ -49,7 +49,7 @@ export default function HeroSection({ data: p, index }: { data: HeroData; index:
             className="flex items-center gap-10 text-[12px] leading-[1.2] tracking-[0.1em] uppercase text-[#999688] xl:gap-12 xl:text-[length:max(11px,calc(var(--spacing)*17.6))]"
           >
             <span>{index}</span>
-            <span aria-hidden="true" className="h-px w-40 bg-[#999588] xl:w-53" />
+            <span aria-hidden="true" data-draw-x className="h-px w-40 bg-[#999588] xl:w-53" />
             <span>Archive</span>
           </div>
 

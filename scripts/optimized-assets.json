@@ -32,14 +32,6 @@
     "recipe": "avif-1920-q55-e4-h264-1080p30-crf23-v1"
   },
   {
-    "source": "/images/home/space-workplace.avif",
-    "output": "/optimized/space-workplace-a8e2f18a99e1.avif",
-    "before": 1873763,
-    "after": 520685,
-    "sourceHash": "eb4cd94ae901d0ef41de5c84cfe837650760ff81656704507ed309e3d9469b0c",
-    "recipe": "avif-1920-q55-e4-h264-1080p30-crf23-v1"
-  },
-  {
     "source": "/images/home/space-collaborations.avif",
     "output": "/optimized/space-collaborations-04a5e0c9a637.avif",
     "before": 1831287,
@@ -248,54 +240,6 @@
     "recipe": "avif-1920-q55-e4-h264-1080p30-crf23-v1"
   },
   {
-    "source": "/images/tsa/DSCF2603.jpg",
-    "output": "/optimized/DSCF2603-ef2beecbfd1a.avif",
-    "before": 17710969,
-    "after": 216051,
-    "sourceHash": "cb2ece6bcd89b587b1a61a7328dc30ca8aa86ac0f8ee3211c62a5eab8a602ec7",
-    "recipe": "avif-1920-q55-e4-h264-1080p30-crf23-v1"
-  },
-  {
-    "source": "/images/tsa/DSCF2671.jpg",
-    "output": "/optimized/DSCF2671-326d6ff58b4b.avif",
-    "before": 15940399,
-    "after": 38459,
-    "sourceHash": "a0451333c97524bb54b4301521356825d4e2db597d6591eba1b7ce9471ada9e6",
-    "recipe": "avif-1920-q55-e4-h264-1080p30-crf23-v1"
-  },
-  {
-    "source": "/images/tsa/DSCF2721.jpg",
-    "output": "/optimized/DSCF2721-cd994f8ed376.avif",
-    "before": 19247342,
-    "after": 34125,
-    "sourceHash": "ba6cda71207ec6feb61d1d9b899622b3485b3ff3f79e2ae4a77cf3a74328c0be",
-    "recipe": "avif-1920-q55-e4-h264-1080p30-crf23-v1"
-  },
-  {
-    "source": "/images/tsa/DSCF2653.jpg",
-    "output": "/optimized/DSCF2653-e0d334dd9cd2.avif",
-    "before": 25851643,
-    "after": 158004,
-    "sourceHash": "2188620f7aaa9e6dcba134cb0eb1d752d2f2cb6a9a9410ac000bf1f6d3b47a5e",
-    "recipe": "avif-1920-q55-e4-h264-1080p30-crf23-v1"
-  },
-  {
-    "source": "/images/tsa/DSCF2606.jpg",
-    "output": "/optimized/DSCF2606-8547cb4e0a37.avif",
-    "before": 19275651,
-    "after": 231865,
-    "sourceHash": "13a21caefc8f88b18a10373363f6444792e18bdc5a3bf1e774d032d51507eee6",
-    "recipe": "avif-1920-q55-e4-h264-1080p30-crf23-v1"
-  },
-  {
-    "source": "/images/tsa/DSCF2674.jpg",
-    "output": "/optimized/DSCF2674-45429a4e1af5.avif",
-    "before": 15083766,
-    "after": 32514,
-    "sourceHash": "c1c8516792d2679edefad40484d36f1b5001d14c644d43a1e1dc97f48d502039",
-    "recipe": "avif-1920-q55-e4-h264-1080p30-crf23-v1"
-  },
-  {
     "source": "/images/tsa/3in1-20.jpg",
     "output": "/optimized/3in1-20-5fea5e33e3f7.avif",
     "before": 9747318,
@@ -416,11 +360,11 @@
     "recipe": "avif-1920-q55-e4-h264-1080p30-crf23-v1"
   },
   {
-    "source": "/images/exult/outcome-collage.avif",
-    "output": "/optimized/outcome-collage-cf41b584828a.avif",
-    "before": 305281,
-    "after": 41939,
-    "sourceHash": "cbde430c21c61c0ed86c5427d8a604ed1cedfaf0656c63d4daecb416e2ad94fe",
+    "source": "/images/home/space-workplace.avif",
+    "output": "/optimized/space-workplace-a8e2f18a99e1.avif",
+    "before": 1873763,
+    "after": 520685,
+    "sourceHash": "eb4cd94ae901d0ef41de5c84cfe837650760ff81656704507ed309e3d9469b0c",
     "recipe": "avif-1920-q55-e4-h264-1080p30-crf23-v1"
   }
 ]

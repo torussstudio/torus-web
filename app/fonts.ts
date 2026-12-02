@@ -9,7 +9,7 @@ export const nav = localFont({
 });
 
 export const body = localFont({
-  src: "./fonts/SeasonMix-TRIAL-Medium.otf",
+  src: "./fonts/SeasonMix-TRIAL-Medium.woff2",
   variable: "--font-heading",
   display: "swap",
   preload: true,

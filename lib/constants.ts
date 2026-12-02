@@ -34,12 +34,11 @@ export const NAV_LINKS: { label: string; href: string; hidden?: boolean }[] = [
 
 import {
   FaBehance,
-  FaEnvelope,
   FaInstagram,
   FaLinkedin,
-  FaPhoneAlt,
   FaPinterest,
 } from "react-icons/fa";
+import { FiMail, FiPhone } from "react-icons/fi";
 
 const studioEmail = {
   label: "info@toruss.studio",
@@ -53,13 +52,13 @@ const studioInstagram = {
 
 export const HOME_CONTACT_LINKS = [
   {
-    icon: FaEnvelope,
+    icon: FiMail,
     href: studioEmail.href,
     label: "Email Toruss",
     external: false,
   },
   {
-    icon: FaPhoneAlt,
+    icon: FiPhone,
     href: studioPhone.href,
     label: "Call Toruss",
     external: false,
@@ -86,10 +85,6 @@ export const spaces = [
   {
     title: "THE IN-BETWEENS",
     image: "/optimized/space-in-betweens-1feb44e00d95.avif",
-  },
-  {
-    title: "THE WORKPLACE",
-    image: "/optimized/space-workplace-a8e2f18a99e1.avif",
   },
   {
     title: "THE COLLABORATIONS",
@@ -1107,8 +1102,8 @@ export const exultContent = keepHyphenatedWords({
   points: ["Keyword Research", "Blog Planning", "SEO", "Structured Content"],
   images: [
     {
-      src: "/optimized/content-social-posts-portrait.avif",
-      alt: "Exult Global social media posts",
+      src: "/optimized/content-polo-shirt.avif",
+      alt: "Exult Global branded polo shirt",
     },
     {
       src: "/optimized/content-business-card.avif",
@@ -1267,23 +1262,56 @@ export const exultDigital = keepHyphenatedWords({
   left: "Explainer videos served a similar purpose. We identified relevant topics, developed scripts, produced the videos, and published them across digital platforms. They addressed real pain points faced by the target audience and showed how Exult Global’s solutions could solve them. Some were also used in pitch presentations and event displays.",
   right:
     "The work also extended into UI/UX design for several dashboards, across web and mobile-optimised interfaces. This allowed us to support not only how Exult Global communicated its solutions, but also how some of those solutions were experienced by users.",
+  // carousel; width/height = the image's own pixel size, so each slide keeps its true ratio
   trio: [
     {
       src: "/optimized/digital-powerbi-d42d4ad4deba.avif",
+      width: 1920,
+      height: 2436,
       alt: "Dashboard UI 1",
       tone: "dark",
     },
     {
+      src: "/optimized/digital-laptop-site.avif",
+      width: 1920,
+      height: 1280,
+      alt: "Exult Global website on a laptop",
+      tone: "dark",
+    },
+    {
       src: "/optimized/digital-touch-5517ba82f583.avif",
+      width: 1920,
+      height: 2436,
       alt: "Dashboard UI 2",
       tone: "dark",
     },
     {
+      src: "/optimized/digital-services-grid.avif",
+      width: 1448,
+      height: 1086,
+      alt: "Exult Global services grid around the Exult logo",
+      tone: "dark",
+    },
+    {
       src: "/optimized/digital-copilot-4129c4734e6c.avif",
+      width: 1920,
+      height: 2435,
       alt: "Dashboard UI 3",
       tone: "dark",
     },
-  ] as ArchiveMedia[],
+    {
+      src: "/optimized/digital-id-cards.avif",
+      width: 1920,
+      height: 1280,
+      alt: "Exult Global employee ID cards and lanyards",
+    },
+    {
+      src: "/optimized/digital-social-posts.avif",
+      width: 1920,
+      height: 1280,
+      alt: "Exult Global social media posts on a phone",
+    },
+  ] as (ArchiveMedia & { width: number; height: number })[],
 });
 
 export const exultOutcome = keepHyphenatedWords({
@@ -1302,8 +1330,8 @@ export const exultOutcome = keepHyphenatedWords({
     tone: "dark",
   } as ArchiveMedia,
   collage: {
-    src: "/optimized/outcome-collage-cf41b584828a.avif",
-    alt: "Exult Global logo surrounded by branding, website, and digital service tiles",
+    src: "/optimized/outcome-stage-led.avif",
+    alt: "Exult Global brand visual on a stage LED screen",
     tone: "dark",
   } as ArchiveMedia,
 });

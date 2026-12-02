@@ -40,8 +40,8 @@ export default function DigitalSection() {
         />
       </div>
 
-      <div className="relative grid grid-cols-1 divide-y border-b p-16 after:absolute after:inset-y-0 after:left-1/2 after:hidden after:w-px after:bg-[#38362e]/45 after:content-[''] md:grid-cols-2 md:divide-y-0 md:p-24 md:after:block xl:px-50 xl:pt-47 xl:pb-40">
-        <div className="flex justify-center py-16 md:px-12 md:py-0 xl:px-25">
+      <div className="relative grid grid-cols-1 border-b p-16 md:grid-cols-2 md:p-24 xl:px-50 xl:pt-47 xl:pb-40">
+        <div className="flex justify-center border-b py-16 md:border-b-0 md:px-12 md:py-0 xl:px-25">
           <Media
             media={d.wide}
             className="aspect-[9/16] h-auto w-full max-w-[540px]"
@@ -55,6 +55,12 @@ export default function DigitalSection() {
             sizes="(max-width: 639px) 90vw, 540px"
           />
         </div>
+        {/* centre divider - a real element (not ::after) so it can draw in */}
+        <span
+          aria-hidden="true"
+          data-draw-y
+          className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px bg-[#38362e]/45 md:block"
+        />
       </div>
     </section>
   );

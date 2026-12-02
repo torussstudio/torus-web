@@ -20,13 +20,15 @@ export function getResponsiveImageUrl(src: string, width: number): string {
  * directly at /responsive, so the request never enters /_next/image.
  */
 export default function imageLoader({ src, width }: ImageLoaderProps): string {
-  const url = getResponsiveImageUrl(src, width);
-  // An image without prebuilt variants yet (e.g. just added, before
-  // `npm run optimize:assets`) falls back to the original file. Tag it with the
+  const resolved = getResponsiveImageUrl(src, width);
+  // a space inside a srcset URL ends the URL, so file names with spaces must be escaped
+  const url = resolved.replace(/ /g, "%20");
+  // When the original file is served (no prebuilt variants yet, or the original
+  // is itself the variant for this width), tag it with the
   // width so next/image doesn't warn that the loader ignores width; the static
   // file server ignores the query.
-  if (url === src && !variants[src]) {
-    return `${src}${src.includes("?") ? "&" : "?"}w=${width}`;
+  if (resolved === src) {
+    return `${url}${url.includes("?") ? "&" : "?"}w=${width}`;
   }
   return url;
 }

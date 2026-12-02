@@ -22,7 +22,7 @@ export default function NextProjectSection({
 }: {
   /** projects to list (the other archive projects) */
   items: ArchiveProjectSummary[];
-  /** "All Archive" link — hidden until the archive listing page exists */
+  /** "All Archive" link - hidden until the archive listing page exists */
   allHref?: string;
 }) {
   if (items.length === 0) return null;
@@ -31,7 +31,7 @@ export default function NextProjectSection({
     <section className={cn(t.inner, "px-24 py-48 md:px-40 md:py-64 xl:px-154 xl:pt-107", allHref ? "xl:pb-104" : "xl:pb-150")}>
       <div className={cn(t.body, "flex items-center gap-14 xl:gap-20")}>
         <span>Next Project</span>
-        <span aria-hidden="true" className="h-px w-40 bg-[#38362e] xl:w-53" />
+        <span aria-hidden="true" data-draw-x className="h-px w-40 bg-[#38362e] xl:w-53" />
         <span>Archive</span>
       </div>
 

@@ -2,7 +2,11 @@ import { cn } from "@/lib/utils";
 import { tsaPackaging as d } from "@/lib/constants";
 import Lines from "../Lines";
 import Media from "../Media";
+import LazyVideo from "../LazyVideo";
 import { t } from "../styles";
+
+// left packaging card: plays this video instead of a photo (no thumbnail image)
+const PACKAGE_VIDEO = "/videos/tsa/package-outline.mp4";
 
 export default function PackagingSection() {
   return (
@@ -51,11 +55,25 @@ export default function PackagingSection() {
                 : "border-t md:border-t-0 md:border-l xl:pr-50 xl:pl-52",
             )}
           >
-            <Media
-              media={img}
-              className="aspect-[858/1086] h-auto xl:aspect-auto xl:h-1086"
-              sizes="(max-width: 1023px) 100vw, 45vw"
-            />
+            {i === 0 ? (
+              // same box as <Media> (so the reveal animation works on it), autoplaying video inside
+              <div
+                data-reveal="media"
+                className="relative h-full w-full overflow-hidden bg-[#eae6dc] aspect-[858/1086] h-auto xl:aspect-auto xl:h-1086"
+              >
+                <LazyVideo
+                  src={PACKAGE_VIDEO}
+                  label="Clearskin Milky Cleanser packaging outline animation"
+                  className="absolute inset-0 h-full w-full scale-[1.015] object-cover"
+                />
+              </div>
+            ) : (
+              <Media
+                media={img}
+                className="aspect-[858/1086] h-auto xl:aspect-auto xl:h-1086"
+                sizes="(max-width: 1023px) 100vw, 45vw"
+              />
+            )}
           </div>
         ))}
       </div>

@@ -85,6 +85,21 @@ export default function HomeScrollFx({ children }: { children: ReactNode }) {
         }
       }
 
+      /* ── 2. HERO divider – the line under the hero fades out on scroll ── */
+      const heroLine = heroMedia?.closest("section");
+      if (heroLine) {
+        gsap.to(heroLine, {
+          borderBottomColor: "rgba(56, 54, 46, 0)",
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroLine,
+            start: 0, // solid at the top of the page
+            end: "bottom 35%", // gone once the line is a third from the top
+            scrub: SCRUB,
+          },
+        });
+      }
+
       /* ── 3. CREATIVE cards – 3D tilt-up entrance, staggered by column ── */
       const cardsGrid = one("[data-fx='cards']");
       if (cardsGrid) {

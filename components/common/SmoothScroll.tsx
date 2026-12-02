@@ -83,7 +83,26 @@ export default function SmoothScroll() {
 
     // new page's ScrollTriggers measure from the top
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
+
+    // …unless the link points at a section (/#selected-archive): go there once
+    // the navbar spacer and scroll animations have settled the layout
+    const hash = window.location.hash.slice(1);
+    const timer = hash
+      ? window.setTimeout(() => {
+          const target = document.getElementById(hash);
+          if (!target) return;
+          ScrollTrigger.refresh();
+          const nav = (document.querySelector("header > div") as HTMLElement | null)?.offsetHeight ?? 0;
+          const top = target.getBoundingClientRect().top + window.scrollY - nav;
+          if (lenisRef.current) lenisRef.current.scrollTo(top, { immediate: true, force: true });
+          else window.scrollTo(0, top);
+        }, 400)
+      : undefined;
+
+    return () => {
+      cancelAnimationFrame(id);
+      window.clearTimeout(timer);
+    };
   }, [pathname]);
 
   // the back-to-top button rides along here, on every page, with access to Lenis

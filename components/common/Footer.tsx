@@ -5,6 +5,7 @@ import { footerContent as f } from "@/lib/constants";
 import Media from "@/components/sections/archive/Media";
 import Lines from "@/components/sections/archive/Lines";
 import { t } from "@/components/sections/archive/styles";
+import FooterFx from "./FooterFx";
 
 /**
  * Site footer (home page design).
@@ -19,10 +20,11 @@ export default function Footer({
 }) {
   return (
     <footer className="overflow-x-clip bg-[var(--page-paper)] font-clash text-[#38362e] [--spacing:1px] xl:[--spacing:min(1.3333px,calc(100vw/1920))]">
+      <FooterFx />
       <div className={t.inner}>
         {/* ===== CONTACT BOX ===== */}
         {showContactBox && (
-          <div className="grid grid-cols-1 border-y md:grid-cols-[64px_1fr] xl:grid-cols-[152fr_1768fr]">
+          <div data-ffx="box" className="grid grid-cols-1 border-y md:grid-cols-[64px_1fr] xl:grid-cols-[152fr_1768fr]">
             {/* vertical label */}
             <div className="hidden items-center justify-center border-r md:flex">
               <span className="rotate-180 font-clashlight text-[22px] tracking-[0.1em] whitespace-nowrap text-[#898a8a] uppercase [writing-mode:vertical-rl] xl:text-[length:max(22px,calc(var(--spacing)*38))]">
@@ -39,11 +41,12 @@ export default function Footer({
                 />
 
                 <div className="flex flex-col justify-center px-24 py-48 md:px-40 md:py-56 xl:p-0 xl:pr-60 xl:pl-131">
-                  <h2 className={t.h2}>{f.title}</h2>
+                  <h2 data-ffx="text" className={t.h2}>{f.title}</h2>
 
                   {f.paragraphs.map((lines, i) => (
                     <p
                       key={i}
+                      data-ffx="text"
                       className={cn(
                         "font-clashlight text-[16px] leading-[1.4] tracking-[0.02em] text-[#171717] xl:text-[length:max(15px,calc(var(--spacing)*24))] xl:leading-[1.17]",
                         i === 0 ? "mt-20 xl:mt-34" : "mt-14 xl:mt-30",
@@ -67,7 +70,7 @@ export default function Footer({
               </div>
 
               {/* socials */}
-              <ul className="grid grid-cols-2 border-t md:flex md:items-center md:justify-between md:px-40 xl:h-124 xl:px-134">
+              <ul data-ffx="rise" className="grid grid-cols-2 border-t md:flex md:items-center md:justify-between md:px-40 xl:h-124 xl:px-134">
                 {f.socials.map((s, i) => (
                   <li
                     key={s.label}
@@ -98,7 +101,7 @@ export default function Footer({
 
         {/* ===== CONTACT DETAILS + COPYRIGHT ===== */}
         <div className="flex flex-col gap-32 px-24 pt-40 md:flex-row md:justify-between md:px-40 md:pt-56 xl:gap-0 xl:px-0 xl:pt-0">
-          <ul className="space-y-12 font-clashlight text-[16px] tracking-[0.05em] text-[#171717] xl:space-y-38 xl:pt-83 xl:pl-152 xl:text-[length:max(15px,calc(var(--spacing)*27))] xl:leading-[1.11]">
+          <ul data-ffx="rise" className="space-y-12 font-clashlight text-[16px] tracking-[0.05em] text-[#171717] xl:space-y-38 xl:pt-83 xl:pl-152 xl:text-[length:max(15px,calc(var(--spacing)*27))] xl:leading-[1.11]">
             {f.contact.map((c) => (
               <li key={c.label}>
                 {c.href ? (
@@ -112,7 +115,7 @@ export default function Footer({
             ))}
           </ul>
 
-          <p className="font-clashlight text-[14px] leading-[1.6] tracking-[0.1em] text-[#898a8a] uppercase md:text-right xl:w-503 xl:pt-101 xl:text-left xl:text-[length:max(13px,calc(var(--spacing)*22))] xl:leading-[1.786]">
+          <p data-ffx="rise" className="font-clashlight text-[14px] leading-[1.6] tracking-[0.1em] text-[#898a8a] uppercase md:text-right xl:w-503 xl:pt-101 xl:text-left xl:text-[length:max(13px,calc(var(--spacing)*22))] xl:leading-[1.786]">
             {f.copyright.map((line, i) => (
               <span key={i} className="block">
                 {line}
@@ -122,7 +125,7 @@ export default function Footer({
         </div>
 
         {/* ===== WORDMARK ===== */}
-        <div className="px-24 pt-48 pb-32 md:px-40 md:pt-64 md:pb-40 xl:px-0 xl:pt-85 xl:pb-60 xl:pl-152">
+        <div data-ffx="mark" className="overflow-hidden px-24 pt-48 pb-32 md:px-40 md:pt-64 md:pb-40 xl:px-0 xl:pt-85 xl:pb-60 xl:pl-152">
           {/* the PNG is a single grey on transparent, so it's used as a mask
               and filled with the wordmark colour (change bg-[...] to recolour) */}
           <div

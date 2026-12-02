@@ -135,7 +135,7 @@ export default function AreasOfPractice() {
         </p>
       </div>
 
-      <ul data-fx="areas" className="border-t border-[#38362e]/50" onMouseLeave={hoverCancel}>
+      <ul data-fx="areas" data-no-draw className="border-t border-[#38362e]/50" onMouseLeave={hoverCancel}>
         {practices.map((practice) => {
           const open = activeId === practice.id;
           const panelId = `practice-${practice.id}`;

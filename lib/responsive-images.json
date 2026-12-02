@@ -143,14 +143,6 @@
     "1280": "/responsive/space-in-betweens-1feb44e00d95-1feb44e00d95-1280.avif",
     "1920": "/optimized/space-in-betweens-1feb44e00d95.avif"
   },
-  "/optimized/space-workplace-a8e2f18a99e1.avif": {
-    "256": "/responsive/space-workplace-a8e2f18a99e1-a8e2f18a99e1-256.avif",
-    "480": "/responsive/space-workplace-a8e2f18a99e1-a8e2f18a99e1-480.avif",
-    "640": "/responsive/space-workplace-a8e2f18a99e1-a8e2f18a99e1-640.avif",
-    "960": "/responsive/space-workplace-a8e2f18a99e1-a8e2f18a99e1-960.avif",
-    "1280": "/responsive/space-workplace-a8e2f18a99e1-a8e2f18a99e1-1280.avif",
-    "1920": "/optimized/space-workplace-a8e2f18a99e1.avif"
-  },
   "/optimized/space-collaborations-04a5e0c9a637.avif": {
     "256": "/responsive/space-collaborations-04a5e0c9a637-04a5e0c9a637-256.avif",
     "480": "/responsive/space-collaborations-04a5e0c9a637-04a5e0c9a637-480.avif",
@@ -655,14 +647,6 @@
     "1280": "/responsive/digital-copilot-4129c4734e6c-4129c4734e6c-1280.avif",
     "1920": "/optimized/digital-copilot-4129c4734e6c.avif"
   },
-  "/optimized/outcome-collage-cf41b584828a.avif": {
-    "256": "/responsive/outcome-collage-cf41b584828a-cf41b584828a-256.avif",
-    "480": "/responsive/outcome-collage-cf41b584828a-cf41b584828a-480.avif",
-    "640": "/responsive/outcome-collage-cf41b584828a-cf41b584828a-640.avif",
-    "960": "/responsive/outcome-collage-cf41b584828a-cf41b584828a-960.avif",
-    "1280": "/responsive/outcome-collage-cf41b584828a-cf41b584828a-1280.avif",
-    "1920": "/optimized/outcome-collage-cf41b584828a.avif"
-  },
   "/images/medtech/challenge.avif": {
     "256": "/responsive/challenge-7f1520aee68c-256.avif",
     "480": "/responsive/challenge-7f1520aee68c-480.avif",
@@ -1007,6 +991,30 @@
     "1280": "/responsive/phone-15bd7e7006c8-1280.avif",
     "1920": "/responsive/phone-15bd7e7006c8-1920.avif"
   },
+  "/videos/studio/studio-hero-poster.jpg": {
+    "256": "/responsive/studio-hero-poster-adb47495acf5-256.avif",
+    "480": "/responsive/studio-hero-poster-adb47495acf5-480.avif",
+    "640": "/responsive/studio-hero-poster-adb47495acf5-640.avif",
+    "960": "/responsive/studio-hero-poster-adb47495acf5-960.avif",
+    "1280": "/responsive/studio-hero-poster-adb47495acf5-1280.avif",
+    "1920": "/videos/studio/studio-hero-poster.jpg"
+  },
+  "/optimized/space-workplace-a8e2f18a99e1.avif": {
+    "256": "/responsive/space-workplace-a8e2f18a99e1-a8e2f18a99e1-256.avif",
+    "480": "/responsive/space-workplace-a8e2f18a99e1-a8e2f18a99e1-480.avif",
+    "640": "/responsive/space-workplace-a8e2f18a99e1-a8e2f18a99e1-640.avif",
+    "960": "/responsive/space-workplace-a8e2f18a99e1-a8e2f18a99e1-960.avif",
+    "1280": "/responsive/space-workplace-a8e2f18a99e1-a8e2f18a99e1-1280.avif",
+    "1920": "/optimized/space-workplace-a8e2f18a99e1.avif"
+  },
+  "/videos/studio/sketch-poster.jpg": {
+    "256": "/responsive/sketch-poster-d1d3fdc43ab1-256.avif",
+    "480": "/responsive/sketch-poster-d1d3fdc43ab1-480.avif",
+    "640": "/responsive/sketch-poster-d1d3fdc43ab1-640.avif",
+    "960": "/responsive/sketch-poster-d1d3fdc43ab1-960.avif",
+    "1280": "/responsive/sketch-poster-d1d3fdc43ab1-1280.avif",
+    "1920": "/videos/studio/sketch-poster.jpg"
+  },
   "/images/medtech/calendar/page-01.webp": {
     "256": "/responsive/page-01-6a1a8430a7c1-256.avif",
     "480": "/responsive/page-01-6a1a8430a7c1-480.avif",
@@ -1127,6 +1135,54 @@
     "1280": "/responsive/card-cohort-art-workshop-c74815660318-1280.avif",
     "1920": "/responsive/card-cohort-art-workshop-c74815660318-1920.avif"
   },
+  "/optimized/DSCF2603-9072c0a27182.avif": {
+    "256": "/responsive/DSCF2603-9072c0a27182-fc450fd3c3af-256.avif",
+    "480": "/responsive/DSCF2603-9072c0a27182-fc450fd3c3af-480.avif",
+    "640": "/responsive/DSCF2603-9072c0a27182-fc450fd3c3af-640.avif",
+    "960": "/responsive/DSCF2603-9072c0a27182-fc450fd3c3af-960.avif",
+    "1280": "/responsive/DSCF2603-9072c0a27182-fc450fd3c3af-1280.avif",
+    "1920": "/optimized/DSCF2603-9072c0a27182.avif"
+  },
+  "/optimized/DSCF2671-a61904f0e55f.avif": {
+    "256": "/responsive/DSCF2671-a61904f0e55f-9b56c538878c-256.avif",
+    "480": "/responsive/DSCF2671-a61904f0e55f-9b56c538878c-480.avif",
+    "640": "/responsive/DSCF2671-a61904f0e55f-9b56c538878c-640.avif",
+    "960": "/responsive/DSCF2671-a61904f0e55f-9b56c538878c-960.avif",
+    "1280": "/responsive/DSCF2671-a61904f0e55f-9b56c538878c-1280.avif",
+    "1920": "/optimized/DSCF2671-a61904f0e55f.avif"
+  },
+  "/optimized/DSCF2721-aef591f20c11.avif": {
+    "256": "/responsive/DSCF2721-aef591f20c11-a59d8da4974b-256.avif",
+    "480": "/responsive/DSCF2721-aef591f20c11-a59d8da4974b-480.avif",
+    "640": "/responsive/DSCF2721-aef591f20c11-a59d8da4974b-640.avif",
+    "960": "/responsive/DSCF2721-aef591f20c11-a59d8da4974b-960.avif",
+    "1280": "/responsive/DSCF2721-aef591f20c11-a59d8da4974b-1280.avif",
+    "1920": "/optimized/DSCF2721-aef591f20c11.avif"
+  },
+  "/optimized/DSCF2653-1ab93bd75f47.avif": {
+    "256": "/responsive/DSCF2653-1ab93bd75f47-dba1fa6ff1ad-256.avif",
+    "480": "/responsive/DSCF2653-1ab93bd75f47-dba1fa6ff1ad-480.avif",
+    "640": "/responsive/DSCF2653-1ab93bd75f47-dba1fa6ff1ad-640.avif",
+    "960": "/responsive/DSCF2653-1ab93bd75f47-dba1fa6ff1ad-960.avif",
+    "1280": "/responsive/DSCF2653-1ab93bd75f47-dba1fa6ff1ad-1280.avif",
+    "1920": "/optimized/DSCF2653-1ab93bd75f47.avif"
+  },
+  "/optimized/DSCF2606-e1c9dedcd2bf.avif": {
+    "256": "/responsive/DSCF2606-e1c9dedcd2bf-0ab1a9eb6b97-256.avif",
+    "480": "/responsive/DSCF2606-e1c9dedcd2bf-0ab1a9eb6b97-480.avif",
+    "640": "/responsive/DSCF2606-e1c9dedcd2bf-0ab1a9eb6b97-640.avif",
+    "960": "/responsive/DSCF2606-e1c9dedcd2bf-0ab1a9eb6b97-960.avif",
+    "1280": "/responsive/DSCF2606-e1c9dedcd2bf-0ab1a9eb6b97-1280.avif",
+    "1920": "/optimized/DSCF2606-e1c9dedcd2bf.avif"
+  },
+  "/optimized/DSCF2674-30aec129e78e.avif": {
+    "256": "/responsive/DSCF2674-30aec129e78e-58fb1b770658-256.avif",
+    "480": "/responsive/DSCF2674-30aec129e78e-58fb1b770658-480.avif",
+    "640": "/responsive/DSCF2674-30aec129e78e-58fb1b770658-640.avif",
+    "960": "/responsive/DSCF2674-30aec129e78e-58fb1b770658-960.avif",
+    "1280": "/responsive/DSCF2674-30aec129e78e-58fb1b770658-1280.avif",
+    "1920": "/optimized/DSCF2674-30aec129e78e.avif"
+  },
   "/optimized/exult-challenge-collage.avif": {
     "256": "/responsive/exult-challenge-collage-3f1977b66dfb-256.avif",
     "480": "/responsive/exult-challenge-collage-3f1977b66dfb-480.avif",
@@ -1143,13 +1199,13 @@
     "1280": "/optimized/identity-app-icon.avif",
     "1920": "/optimized/identity-app-icon.avif"
   },
-  "/optimized/content-social-posts-portrait.avif": {
-    "256": "/responsive/content-social-posts-portrait-d9a531c93b8f-256.avif",
-    "480": "/responsive/content-social-posts-portrait-d9a531c93b8f-480.avif",
-    "640": "/responsive/content-social-posts-portrait-d9a531c93b8f-640.avif",
-    "960": "/responsive/content-social-posts-portrait-d9a531c93b8f-960.avif",
-    "1280": "/optimized/content-social-posts-portrait.avif",
-    "1920": "/optimized/content-social-posts-portrait.avif"
+  "/optimized/content-polo-shirt.avif": {
+    "256": "/responsive/content-polo-shirt-ed88ecdd0556-256.avif",
+    "480": "/responsive/content-polo-shirt-ed88ecdd0556-480.avif",
+    "640": "/responsive/content-polo-shirt-ed88ecdd0556-640.avif",
+    "960": "/responsive/content-polo-shirt-ed88ecdd0556-960.avif",
+    "1280": "/optimized/content-polo-shirt.avif",
+    "1920": "/optimized/content-polo-shirt.avif"
   },
   "/optimized/content-business-card.avif": {
     "256": "/responsive/content-business-card-b89e8c833ff3-256.avif",
@@ -1191,52 +1247,100 @@
     "1280": "/responsive/digital-website-screens-7d576a015a91-1280.avif",
     "1920": "/optimized/digital-website-screens.avif"
   },
-  "/optimized/DSCF2603-9072c0a27182.avif": {
-    "256": "/responsive/DSCF2603-9072c0a27182-9072c0a27182-256.avif",
-    "480": "/responsive/DSCF2603-9072c0a27182-9072c0a27182-480.avif",
-    "640": "/responsive/DSCF2603-9072c0a27182-9072c0a27182-640.avif",
-    "960": "/responsive/DSCF2603-9072c0a27182-9072c0a27182-960.avif",
-    "1280": "/responsive/DSCF2603-9072c0a27182-9072c0a27182-1280.avif",
-    "1920": "/optimized/DSCF2603-9072c0a27182.avif"
+  "/optimized/digital-laptop-site.avif": {
+    "256": "/responsive/digital-laptop-site-cd69b9487d95-256.avif",
+    "480": "/responsive/digital-laptop-site-cd69b9487d95-480.avif",
+    "640": "/responsive/digital-laptop-site-cd69b9487d95-640.avif",
+    "960": "/responsive/digital-laptop-site-cd69b9487d95-960.avif",
+    "1280": "/responsive/digital-laptop-site-cd69b9487d95-1280.avif",
+    "1920": "/optimized/digital-laptop-site.avif"
   },
-  "/optimized/DSCF2671-a61904f0e55f.avif": {
-    "256": "/responsive/DSCF2671-a61904f0e55f-a61904f0e55f-256.avif",
-    "480": "/responsive/DSCF2671-a61904f0e55f-a61904f0e55f-480.avif",
-    "640": "/responsive/DSCF2671-a61904f0e55f-a61904f0e55f-640.avif",
-    "960": "/responsive/DSCF2671-a61904f0e55f-a61904f0e55f-960.avif",
-    "1280": "/responsive/DSCF2671-a61904f0e55f-a61904f0e55f-1280.avif",
-    "1920": "/optimized/DSCF2671-a61904f0e55f.avif"
+  "/optimized/digital-services-grid.avif": {
+    "256": "/responsive/digital-services-grid-3d19e3c37425-256.avif",
+    "480": "/responsive/digital-services-grid-3d19e3c37425-480.avif",
+    "640": "/responsive/digital-services-grid-3d19e3c37425-640.avif",
+    "960": "/responsive/digital-services-grid-3d19e3c37425-960.avif",
+    "1280": "/responsive/digital-services-grid-3d19e3c37425-1280.avif",
+    "1920": "/optimized/digital-services-grid.avif"
   },
-  "/optimized/DSCF2721-aef591f20c11.avif": {
-    "256": "/responsive/DSCF2721-aef591f20c11-aef591f20c11-256.avif",
-    "480": "/responsive/DSCF2721-aef591f20c11-aef591f20c11-480.avif",
-    "640": "/responsive/DSCF2721-aef591f20c11-aef591f20c11-640.avif",
-    "960": "/responsive/DSCF2721-aef591f20c11-aef591f20c11-960.avif",
-    "1280": "/responsive/DSCF2721-aef591f20c11-aef591f20c11-1280.avif",
-    "1920": "/optimized/DSCF2721-aef591f20c11.avif"
+  "/optimized/digital-id-cards.avif": {
+    "256": "/responsive/digital-id-cards-fb1f36086dcc-256.avif",
+    "480": "/responsive/digital-id-cards-fb1f36086dcc-480.avif",
+    "640": "/responsive/digital-id-cards-fb1f36086dcc-640.avif",
+    "960": "/responsive/digital-id-cards-fb1f36086dcc-960.avif",
+    "1280": "/responsive/digital-id-cards-fb1f36086dcc-1280.avif",
+    "1920": "/optimized/digital-id-cards.avif"
   },
-  "/optimized/DSCF2653-1ab93bd75f47.avif": {
-    "256": "/responsive/DSCF2653-1ab93bd75f47-1ab93bd75f47-256.avif",
-    "480": "/responsive/DSCF2653-1ab93bd75f47-1ab93bd75f47-480.avif",
-    "640": "/responsive/DSCF2653-1ab93bd75f47-1ab93bd75f47-640.avif",
-    "960": "/responsive/DSCF2653-1ab93bd75f47-1ab93bd75f47-960.avif",
-    "1280": "/responsive/DSCF2653-1ab93bd75f47-1ab93bd75f47-1280.avif",
-    "1920": "/optimized/DSCF2653-1ab93bd75f47.avif"
+  "/optimized/digital-social-posts.avif": {
+    "256": "/responsive/digital-social-posts-139c270e5054-256.avif",
+    "480": "/responsive/digital-social-posts-139c270e5054-480.avif",
+    "640": "/responsive/digital-social-posts-139c270e5054-640.avif",
+    "960": "/responsive/digital-social-posts-139c270e5054-960.avif",
+    "1280": "/responsive/digital-social-posts-139c270e5054-1280.avif",
+    "1920": "/optimized/digital-social-posts.avif"
   },
-  "/optimized/DSCF2606-e1c9dedcd2bf.avif": {
-    "256": "/responsive/DSCF2606-e1c9dedcd2bf-e1c9dedcd2bf-256.avif",
-    "480": "/responsive/DSCF2606-e1c9dedcd2bf-e1c9dedcd2bf-480.avif",
-    "640": "/responsive/DSCF2606-e1c9dedcd2bf-e1c9dedcd2bf-640.avif",
-    "960": "/responsive/DSCF2606-e1c9dedcd2bf-e1c9dedcd2bf-960.avif",
-    "1280": "/responsive/DSCF2606-e1c9dedcd2bf-e1c9dedcd2bf-1280.avif",
-    "1920": "/optimized/DSCF2606-e1c9dedcd2bf.avif"
+  "/optimized/outcome-stage-led.avif": {
+    "256": "/responsive/outcome-stage-led-ada055849563-256.avif",
+    "480": "/responsive/outcome-stage-led-ada055849563-480.avif",
+    "640": "/responsive/outcome-stage-led-ada055849563-640.avif",
+    "960": "/responsive/outcome-stage-led-ada055849563-960.avif",
+    "1280": "/responsive/outcome-stage-led-ada055849563-1280.avif",
+    "1920": "/optimized/outcome-stage-led.avif"
   },
-  "/optimized/DSCF2674-30aec129e78e.avif": {
-    "256": "/responsive/DSCF2674-30aec129e78e-30aec129e78e-256.avif",
-    "480": "/responsive/DSCF2674-30aec129e78e-30aec129e78e-480.avif",
-    "640": "/responsive/DSCF2674-30aec129e78e-30aec129e78e-640.avif",
-    "960": "/responsive/DSCF2674-30aec129e78e-30aec129e78e-960.avif",
-    "1280": "/responsive/DSCF2674-30aec129e78e-30aec129e78e-1280.avif",
-    "1920": "/optimized/DSCF2674-30aec129e78e.avif"
+  "/optimized/studio-creative.avif": {
+    "256": "/responsive/studio-creative-e7ccc4633eb7-256.avif",
+    "480": "/responsive/studio-creative-e7ccc4633eb7-480.avif",
+    "640": "/responsive/studio-creative-e7ccc4633eb7-640.avif",
+    "960": "/responsive/studio-creative-e7ccc4633eb7-960.avif",
+    "1280": "/responsive/studio-creative-e7ccc4633eb7-1280.avif",
+    "1920": "/optimized/studio-creative.avif"
+  },
+  "/optimized/studio-editions.avif": {
+    "256": "/responsive/studio-editions-3eaef00fec17-256.avif",
+    "480": "/responsive/studio-editions-3eaef00fec17-480.avif",
+    "640": "/responsive/studio-editions-3eaef00fec17-640.avif",
+    "960": "/responsive/studio-editions-3eaef00fec17-960.avif",
+    "1280": "/responsive/studio-editions-3eaef00fec17-1280.avif",
+    "1920": "/optimized/studio-editions.avif"
+  },
+  "/optimized/studio-cohort.avif": {
+    "256": "/responsive/studio-cohort-cfaa27525ab8-256.avif",
+    "480": "/responsive/studio-cohort-cfaa27525ab8-480.avif",
+    "640": "/responsive/studio-cohort-cfaa27525ab8-640.avif",
+    "960": "/responsive/studio-cohort-cfaa27525ab8-960.avif",
+    "1280": "/responsive/studio-cohort-cfaa27525ab8-1280.avif",
+    "1920": "/optimized/studio-cohort.avif"
+  },
+  "/optimized/studio-artworks.avif": {
+    "256": "/responsive/studio-artworks-31261dff78ad-256.avif",
+    "480": "/responsive/studio-artworks-31261dff78ad-480.avif",
+    "640": "/responsive/studio-artworks-31261dff78ad-640.avif",
+    "960": "/responsive/studio-artworks-31261dff78ad-960.avif",
+    "1280": "/responsive/studio-artworks-31261dff78ad-1280.avif",
+    "1920": "/responsive/studio-artworks-31261dff78ad-1920.avif"
+  },
+  "/optimized/studio-hero-interior.avif": {
+    "256": "/responsive/studio-hero-interior-3345275c1418-256.avif",
+    "480": "/responsive/studio-hero-interior-3345275c1418-480.avif",
+    "640": "/responsive/studio-hero-interior-3345275c1418-640.avif",
+    "960": "/responsive/studio-hero-interior-3345275c1418-960.avif",
+    "1280": "/responsive/studio-hero-interior-3345275c1418-1280.avif",
+    "1920": "/optimized/studio-hero-interior.avif"
+  },
+  "/optimized/studio-floor.avif": {
+    "256": "/responsive/studio-floor-1d3704374a19-256.avif",
+    "480": "/responsive/studio-floor-1d3704374a19-480.avif",
+    "640": "/responsive/studio-floor-1d3704374a19-640.avif",
+    "960": "/responsive/studio-floor-1d3704374a19-960.avif",
+    "1280": "/responsive/studio-floor-1d3704374a19-1280.avif",
+    "1920": "/optimized/studio-floor.avif"
+  },
+  "/optimized/studio-team-work.avif": {
+    "256": "/responsive/studio-team-work-3cdb14339d4f-256.avif",
+    "480": "/responsive/studio-team-work-3cdb14339d4f-480.avif",
+    "640": "/responsive/studio-team-work-3cdb14339d4f-640.avif",
+    "960": "/responsive/studio-team-work-3cdb14339d4f-960.avif",
+    "1280": "/responsive/studio-team-work-3cdb14339d4f-1280.avif",
+    "1920": "/optimized/studio-team-work.avif"
   }
 }

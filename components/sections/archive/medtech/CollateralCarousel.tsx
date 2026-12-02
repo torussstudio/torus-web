@@ -20,7 +20,13 @@ export type CarouselItem = ArchiveMedia & { width: number; height: number };
  */
 const COPIES = 3;
 
-export default function CollateralCarousel({ items }: { items: CarouselItem[] }) {
+export default function CollateralCarousel({
+  items,
+  label = "Collateral and events",
+}: {
+  items: CarouselItem[];
+  label?: string;
+}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const n = items.length;
   const loop = Array.from({ length: COPIES }, () => items).flat();
@@ -142,7 +148,7 @@ export default function CollateralCarousel({ items }: { items: CarouselItem[] })
         }}
         role="group"
         aria-roledescription="carousel"
-        aria-label="Collateral and events"
+        aria-label={label}
         className="flex gap-12 overflow-x-auto scroll-smooth px-16 [scrollbar-width:none] md:gap-16 md:px-24 xl:gap-24 xl:px-51 [&::-webkit-scrollbar]:hidden"
       >
         {loop.map((img, i) => (

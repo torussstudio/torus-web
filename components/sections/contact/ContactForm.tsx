@@ -52,10 +52,9 @@ function Field({
   return (
     <label
       data-reveal
+      data-no-draw
       className={cn(
-        // the rule turns green on hover and while typing, maroon if the answer is missing
-        "relative block cursor-text border-b border-[#38362e] transition-[border-color,box-shadow] duration-300 hover:border-[#3da32e] hover:shadow-[0_1px_0_#3da32e] focus-within:border-[#3da32e] focus-within:shadow-[0_1px_0_#3da32e]",
-        error && "border-[#7b2630] hover:border-[#7b2630] hover:shadow-[0_1px_0_#7b2630] focus-within:border-[#7b2630] focus-within:shadow-[0_1px_0_#7b2630]",
+        "group/field relative block cursor-text pb-px",
         className,
       )}
     >
@@ -70,6 +69,16 @@ function Field({
         {required && " *"}
       </span>
       {children}
+      {/* the rule is a real element so it can draw in; green on hover and while typing,
+          maroon if the answer is missing */}
+      <span
+        aria-hidden="true"
+        data-draw-x
+        className={cn(
+          "pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#38362e] transition-[background-color,box-shadow] duration-300 group-hover/field:bg-[#3da32e] group-hover/field:shadow-[0_1px_0_#3da32e] group-focus-within/field:bg-[#3da32e] group-focus-within/field:shadow-[0_1px_0_#3da32e]",
+          error && "bg-[#7b2630] group-hover/field:bg-[#7b2630] group-hover/field:shadow-[0_1px_0_#7b2630] group-focus-within/field:bg-[#7b2630] group-focus-within/field:shadow-[0_1px_0_#7b2630]",
+        )}
+      />
       {error && (
         <span
           id={`${id}-error`}
@@ -146,14 +155,14 @@ export default function ContactForm({ email }: { email: string }) {
     <div className={cn("grid grid-cols-1 border-b font-clash xl:grid-cols-[272fr_1648fr]", unit)}>
       <SideLabel label="Contact" />
 
-      <div className="relative grid grid-cols-1 overflow-hidden px-24 pt-24 pb-64 md:px-40 md:pt-32 md:pb-80 xl:grid-cols-[57fr_423fr_627fr_50fr] xl:px-0 xl:py-0">
+      <div className="relative grid grid-cols-1 overflow-hidden px-24 pt-24 pb-32 md:px-40 md:pt-32 md:pb-80 xl:grid-cols-[57fr_423fr_627fr_50fr] xl:px-0 xl:py-0">
         {/* quarter circle in the bottom corner */}
         <span
           aria-hidden="true"
           className="pointer-events-none absolute bottom-0 left-0 hidden size-[calc(var(--u)*307)] rounded-tr-full border-t border-r border-[#38362e]/40 xl:block"
         />
 
-        <div data-reveal className="xl:col-start-2 xl:pt-[calc(var(--u)*96)]">
+        <div className="xl:col-start-2 xl:pt-[calc(var(--u)*96)]">
           <h1 className="font-normal text-[length:clamp(36px,10vw,56px)] leading-[1.15] tracking-normal text-[#38362e] xl:text-[length:max(36px,calc(var(--spacing)*64))]">
             Let’s build
             <br />
@@ -202,7 +211,7 @@ export default function ContactForm({ email }: { email: string }) {
             </Field>
           </div>
 
-          <div data-reveal className="mt-56 flex flex-wrap items-center gap-x-32 gap-y-12 xl:mt-[calc(var(--u)*48)]">
+          <div data-reveal className="mt-56 max-md:mt-32 flex flex-wrap items-center max-md:flex-col gap-x-32 gap-y-12 max-md:gap-y-0 xl:mt-[calc(var(--u)*48)]">
             <button
               type="submit"
               className="group inline-flex cursor-pointer items-center gap-[calc(var(--u)*18)] text-[22px] leading-[1.375] tracking-[0.05em] text-[#3da32e] uppercase xl:text-[length:max(22px,calc(var(--spacing)*32))] transition-colors duration-300 hover:text-[#2f7f24] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#2f7f24]"

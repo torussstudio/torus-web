@@ -3,18 +3,20 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
 } from "react";
-import type { KeyboardEvent, PointerEvent } from "react";
+import { flushSync } from "react-dom";
+import type { KeyboardEvent, PointerEvent, SyntheticEvent } from "react";
 import Image from "next/image";
 import { HiArrowLongLeft, HiArrowLongRight } from "react-icons/hi2";
 import type { ArchiveMedia } from "@/lib/constants";
 import { useNearbyImages } from "@/hooks/useNearbyImages";
 
 /**
- * MedTech 2027 calendar — one page at a time, turned upward over a top binding.
+ * MedTech 2027 calendar - one page at a time, turned upward over a top binding.
  *
  * Same page physics as the Company Profile flip book (ProfileFlipbook), turned on its side:
  * the leaf in the air is a chain of nested horizontal strips, each tilted a little further
@@ -23,8 +25,17 @@ import { useNearbyImages } from "@/hooks/useNearbyImages";
  * a shadow on the page underneath. Once it passes upright it fades away, so only one page is
  * ever on show.
  *
- * Turn it with the arrows, ← / → (or ↑ / ↓), a click (lower half = next, upper half = back),
+ * Turn it with the arrows, <- / -> (or up / down), a click (lower half = next, upper half = back),
  * or with a mouse by dragging the page up / down.
+ *
+ * INTRO - the calendar is set on its LAST page as soon as it mounts. The first time it scrolls
+ * into view the pages riffle in ONE pass back to the first page (slow -> fast -> slow), with a
+ * vertical motion blur that follows the page's own speed, and it stops on the cover.
+ * Users with "reduce motion" never get it: the calendar just rests on its first page.
+ *
+ * ANTI-BLINK - the turning page paints from the raw image file. Every file is fetched and
+ * decoded ahead of time, a turn never starts before its page is decoded, and the turning page
+ * is lifted away only after the resting page underneath has really painted.
  */
 
 const N = 24; // strips per leaf
@@ -32,6 +43,21 @@ const BETA = 0.62; // peak curl (radians); flat at both ends
 const TURN_SECONDS = 1.35;
 const INK = "56,54,46";
 const PAPER = "#f4f0e8"; // back of a printed page
+
+/* intro riffle */
+const RIFFLE_SLOW = 0.36; // seconds per page at the start / end of the pass
+const RIFFLE_FAST = 0.1; // seconds per page at the height of the pass
+const RIFFLE_DELAY_MS = 450; // beat after the calendar appears, before it starts
+const BLUR_PER_PAGE = 0.0021; // blur px = page speed (pages/s) x page height x this
+const BLUR_CAP = 0.019; // never more than this x page height
+
+type Ease = "smooth" | "linear" | "in" | "out";
+const EASE: Record<Ease, (k: number) => number> = {
+  smooth: (k) => k * k * k * (k * (6 * k - 15) + 10), // smootherstep: gentle start, gentle landing
+  linear: (k) => k,
+  in: (k) => k * k,
+  out: (k) => 1 - (1 - k) * (1 - k) * (1 - k),
+};
 
 type Turn = { from: number; dir: 1 | -1 }; // `from` = the page that is in the air
 type Anim =
@@ -42,8 +68,20 @@ type Anim =
       e: number;
       dur: number;
       last: number;
+      ease?: Ease;
     }
   | { kind: "spring"; v: number; target: number; last: number };
+type Riffle = { steps: { dur: number; ease: Ease }[]; at: number };
+
+/** resolves once the file is in the cache and decoded (never rejects) */
+const preloadImage = (src: string) =>
+  new Promise<void>((resolve) => {
+    const im = new window.Image();
+    im.onload = () => resolve();
+    im.onerror = () => resolve();
+    im.src = src;
+    if (im.decode) im.decode().then(() => resolve(), () => resolve());
+  });
 
 const smooth = (lo: number, hi: number, x: number) => {
   const k = Math.min(1, Math.max(0, (x - lo) / (hi - lo)));
@@ -64,7 +102,7 @@ const LOOPS = (() => {
   return xs;
 })();
 
-/* punched holes — part of the page, so they move with it */
+/* punched holes - part of the page, so they move with it */
 function Holes() {
   return (
     <svg
@@ -90,7 +128,7 @@ function Holes() {
   );
 }
 
-/* the wire itself — fixed, in front of every page */
+/* the wire itself - fixed, in front of every page */
 function Binding() {
   return (
     <svg
@@ -196,7 +234,7 @@ function Face({
             : PAPER,
       }}
     >
-      {/* shade — darker where this strip turns away from the light */}
+      {/* shade - darker where this strip turns away from the light */}
       <div
         style={{
           position: "absolute",
@@ -268,6 +306,9 @@ export default function CalendarFlip({
   const [turn, setTurn] = useState<Turn | null>(null);
   const [settling, setSettling] = useState(false);
   const [ph, setPh] = useState(0);
+  /* mounts hidden copies of every page, so the optimised files are cached before the riffle */
+  const [preload, setPreload] = useState(false);
+  const filterId = `cal-mb-${useId().replace(/:/g, "")}`;
 
   const pageRef = useRef<HTMLDivElement>(null);
   const leafRef = useRef<HTMLDivElement>(null);
@@ -285,6 +326,22 @@ export default function CalendarFlip({
     moved: boolean;
   } | null>(null);
   const tickRef = useRef<(now: number) => void>(() => {});
+  const frameRef = useRef<HTMLDivElement>(null);
+  const blurRef = useRef<SVGFEGaussianBlurElement>(null);
+  const introRef = useRef<Riffle | null>(null);
+  const introDoneRef = useRef(false);
+  const startIntroRef = useRef<() => void>(() => {});
+  const prevU = useRef(0);
+  const blurStd = useRef(0);
+  const phRef = useRef(0);
+  const optCount = useRef(0);
+  const optResolve = useRef<(() => void) | null>(null);
+  /* anti-blink: which raw page files are already decoded (the leaf paints from these) */
+  const readyRaw = useRef(new Set<string>());
+  const warmRef = useRef<Promise<void> | null>(null);
+  const startingRef = useRef(false);
+  const pagesRef = useRef(pages);
+  pagesRef.current = pages;
   const registerStrip = useCallback((i: number, el: HTMLDivElement) => {
     stripRefs.current[i] = el;
   }, []);
@@ -292,15 +349,55 @@ export default function CalendarFlip({
     indexRef.current = index;
   }, [index]);
 
+  /* intro start position: the last page. A layout effect, so it lands before the first paint;
+     reduced-motion users are left on the first page. */
+  useLayoutEffect(() => {
+    if (count < 2 || introDoneRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    indexRef.current = count - 1;
+    setIndex(count - 1);
+  }, [count]);
+
   useNearbyImages(pageRef, pages, index);
+
+  /* every raw file fetched AND decoded ahead of time, once, as the calendar nears the screen */
+  const warmRaw = useCallback(() => {
+    if (!warmRef.current) {
+      warmRef.current = Promise.all(
+        pagesRef.current.map((p) =>
+          p?.src ? preloadImage(p.src).then(() => void readyRaw.current.add(p.src as string)) : Promise.resolve(),
+        ),
+      ).then(() => undefined);
+    }
+    return warmRef.current;
+  }, []);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        void warmRaw();
+      },
+      { rootMargin: "800px 0px" },
+    );
+    io.observe(frame);
+    return () => io.disconnect();
+  }, [warmRaw, count]);
 
   /* measure the page so strips and their image slices line up exactly */
   useEffect(() => {
     const el = pageRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setPh(el.clientHeight));
+    const measure = () => {
+      phRef.current = el.clientHeight;
+      setPh(phRef.current);
+    };
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
-    setPh(el.clientHeight);
+    measure();
     return () => ro.disconnect();
   }, []);
 
@@ -316,7 +413,7 @@ export default function CalendarFlip({
     if (leaf) {
       leaf.style.setProperty("--tt", `${(tt * D).toFixed(2)}deg`);
       leaf.style.setProperty("--td", `${(td * D).toFixed(3)}deg`);
-      // past upright the page is going away over the top — fade it so one page shows at a time
+      // past upright the page is going away over the top - fade it so one page shows at a time
       leaf.style.opacity = (1 - smooth(0.58, 0.96, u)).toFixed(3);
     }
     pageRef.current?.style.setProperty(
@@ -343,24 +440,103 @@ export default function CalendarFlip({
     });
   }, []);
 
-  const finish = useCallback((target: number) => {
-    const tr = turnRef.current;
-    animRef.current = null;
-    if (tr) {
-      if (tr.dir === 1 && target === 1) setIndex(tr.from + 1);
-      if (tr.dir === -1 && target === 0) setIndex(tr.from);
-    }
-    turnRef.current = null;
-    pageRef.current?.style.setProperty("--shade", "0");
-    setSettling(true);
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        if (turnRef.current) return;
+  /* ---------- motion blur: one vertical blur over the whole calendar, sized by page speed ---------- */
+  const applyBlur = useCallback(
+    (std: number) => {
+      const frame = frameRef.current;
+      const blur = blurRef.current;
+      if (!frame || !blur) return;
+      if (std < 0.35) {
+        frame.style.filter = "";
+        return;
+      }
+      blur.setAttribute("stdDeviation", `0 ${std.toFixed(2)}`);
+      frame.style.filter = `url(#${filterId})`;
+    },
+    [filterId],
+  );
+
+  const trackBlur = useCallback(
+    (dt: number) => {
+      if (!introRef.current) return;
+      const du = Math.abs(uRef.current - prevU.current);
+      prevU.current = uRef.current;
+      const h = phRef.current;
+      const target = Math.min(h * BLUR_CAP, (du / dt) * h * BLUR_PER_PAGE);
+      blurStd.current += (target - blurStd.current) * 0.6;
+      applyBlur(blurStd.current);
+    },
+    [applyBlur],
+  );
+
+  const finish = useCallback(
+    (target: number) => {
+      const tr = turnRef.current;
+      animRef.current = null;
+
+      let landed: number | null = null;
+      if (tr) {
+        if (tr.dir === 1 && target === 1) landed = tr.from + 1;
+        if (tr.dir === -1 && target === 0) landed = tr.from;
+      }
+      // kept in step right away: the riffle starts its next page in this same tick
+      if (landed !== null) indexRef.current = landed;
+      turnRef.current = null;
+      pageRef.current?.style.setProperty("--shade", "0");
+
+      /* intro riffle: hand straight over to the next page, no gap, no setTimeout */
+      const intro = introRef.current;
+      if (intro && intro.at + 1 < intro.steps.length) {
+        intro.at += 1;
+        const step = intro.steps[intro.at];
+        const next: Turn = { from: indexRef.current - 1, dir: -1 };
+        turnRef.current = next;
+        uRef.current = 1;
+        prevU.current = 1;
+        // committed before the next frame, so the leaf never shows the old page's face
+        flushSync(() => {
+          if (landed !== null) setIndex(landed);
+          setSettling(false);
+          setTurn(next);
+        });
+        animRef.current = {
+          kind: "tween",
+          from: 1,
+          target: 0,
+          e: 0,
+          dur: step.dur,
+          last: performance.now(),
+          ease: step.ease,
+        };
+        rafRef.current = requestAnimationFrame((time) => tickRef.current(time));
+        return;
+      }
+      if (intro) {
+        introRef.current = null;
+        blurStd.current = 0;
+        applyBlur(0);
+      }
+
+      if (landed !== null) setIndex(landed);
+      setSettling(true);
+      /* The flat page stays over the calendar while the resting page underneath takes its new
+         image. It is lifted away only once that image is decoded, so the swap can never flash. */
+      const release = () => {
+        if (turnRef.current) return; // a new turn already began
         setTurn(null);
         setSettling(false);
-      }),
-    );
-  }, []);
+      };
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const imgs = Array.from(pageRef.current?.querySelectorAll("img") ?? []) as HTMLImageElement[];
+          const decoded = Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => undefined) : undefined)));
+          const cap = new Promise<void>((resolve) => window.setTimeout(resolve, 1200));
+          Promise.race([decoded, cap]).then(() => requestAnimationFrame(() => requestAnimationFrame(release)));
+        }),
+      );
+    },
+    [applyBlur],
+  );
 
   const tick = useCallback(
     (now: number) => {
@@ -372,9 +548,10 @@ export default function CalendarFlip({
       if (a.kind === "tween") {
         a.e += dt;
         const k = Math.min(1, a.e / a.dur);
-        const ease = k * k * k * (k * (6 * k - 15) + 10); // smootherstep
+        const ease = EASE[a.ease ?? "smooth"](k);
         uRef.current = a.from + (a.target - a.from) * ease;
         applyU(uRef.current);
+        trackBlur(dt);
         if (k >= 1) return finish(a.target);
       } else {
         const x = uRef.current - a.target;
@@ -389,7 +566,7 @@ export default function CalendarFlip({
       }
       rafRef.current = requestAnimationFrame((t) => tickRef.current(t));
     },
-    [applyU, finish],
+    [applyU, finish, trackBlur],
   );
   useLayoutEffect(() => {
     tickRef.current = tick;
@@ -439,18 +616,110 @@ export default function CalendarFlip({
         setIndex((i) => Math.max(0, Math.min(count - 1, i + dir)));
         return;
       }
-      if (!begin(dir)) return;
-      run({
-        kind: "tween",
-        from: dir === 1 ? 0 : 1,
-        target: dir === 1 ? 1 : 0,
-        e: 0,
-        dur: TURN_SECONDS,
-        last: performance.now(),
-      });
+      if (turnRef.current || startingRef.current) return;
+      const from = dir === 1 ? indexRef.current : indexRef.current - 1;
+      if (from < 0 || from >= count - 1) return;
+      const start = () => {
+        if (!begin(dir)) return;
+        run({
+          kind: "tween",
+          from: dir === 1 ? 0 : 1,
+          target: dir === 1 ? 1 : 0,
+          e: 0,
+          dur: TURN_SECONDS,
+          last: performance.now(),
+        });
+      };
+      // normally already decoded; only a very early click waits (a few ms) instead of flashing blank paper
+      const src = pagesRef.current[from]?.src;
+      if (src && !readyRaw.current.has(src)) {
+        startingRef.current = true;
+        preloadImage(src).then(() => {
+          readyRaw.current.add(src);
+          startingRef.current = false;
+          start();
+        });
+        return;
+      }
+      start();
     },
     [begin, run, count],
   );
+
+  /* ---------- intro riffle ---------- */
+  const startIntro = useCallback(() => {
+    if (introDoneRef.current) return;
+    introDoneRef.current = true;
+    setPreload(false);
+    const last = count - 1;
+    if (turnRef.current || indexRef.current !== last || last < 1) return; // already being used
+    // ONE pass, last page -> first: slow -> fast -> slow; the first page eases in, the last eases out
+    const steps = Array.from({ length: last }, (_, r) => {
+      const bell = last <= 1 ? 0 : Math.sin((Math.PI * r) / (last - 1));
+      const ease: Ease = last <= 1 ? "smooth" : r === 0 ? "in" : r === last - 1 ? "out" : "linear";
+      return { dur: RIFFLE_SLOW - (RIFFLE_SLOW - RIFFLE_FAST) * bell, ease };
+    });
+    introRef.current = { steps, at: 0 };
+    if (!begin(-1)) {
+      introRef.current = null;
+      return;
+    }
+    prevU.current = 1;
+    blurStd.current = 0;
+    run({ kind: "tween", from: 1, target: 0, e: 0, dur: steps[0].dur, last: performance.now(), ease: steps[0].ease });
+  }, [begin, run, count]);
+
+  useLayoutEffect(() => {
+    startIntroRef.current = startIntro;
+  }, [startIntro]);
+
+  const totalSrc = pages.filter((p) => p?.src).length;
+  const onOptimisedLoad = useCallback(
+    (e: SyntheticEvent<HTMLImageElement>) => {
+      const im = e.currentTarget;
+      (im.decode ? im.decode() : Promise.resolve()).catch(() => undefined).then(() => {
+        optCount.current += 1;
+        if (optCount.current >= totalSrc) optResolve.current?.();
+      });
+    },
+    [totalSrc],
+  );
+
+  /* the first time the calendar is on screen: cache every page, then riffle */
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || introDoneRef.current || count < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      introDoneRef.current = true;
+      return;
+    }
+    let cancelled = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        const optimised = new Promise<void>((resolve) => {
+          optResolve.current = resolve;
+        });
+        setPreload(true);
+        const raw = warmRaw();
+        const ceiling = new Promise<void>((resolve) => window.setTimeout(resolve, 4000));
+        Promise.race([Promise.all([raw, optimised]), ceiling]).then(() => {
+          if (cancelled) return;
+          window.setTimeout(() => {
+            if (!cancelled) startIntroRef.current();
+          }, RIFFLE_DELAY_MS);
+        });
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(frame);
+    return () => {
+      cancelled = true;
+      io.disconnect();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [count]);
 
   function onDown(e: PointerEvent<HTMLDivElement>) {
     if (turnRef.current) return;
@@ -530,12 +799,41 @@ export default function CalendarFlip({
       className="w-full border-b bg-[#fbf3f2] bg-cover bg-center px-24 py-48 md:px-40 md:py-64 xl:px-50 xl:py-100"
       style={{ backgroundImage: 'url("/images/medtech/profile/book-bg.jpg")' }}
     >
+      {/* the motion-blur filter: a vertical gaussian whose strength is set every frame during the riffle */}
+      <svg aria-hidden="true" width="0" height="0" className="pointer-events-none absolute">
+        <defs>
+          <filter id={filterId} x="-4%" y="-8%" width="108%" height="116%" colorInterpolationFilters="sRGB">
+            <feGaussianBlur ref={blurRef} stdDeviation="0 0" />
+          </filter>
+        </defs>
+      </svg>
+
+      {/* hidden, same `sizes` as the resting page, so the browser fetches (and caches) the exact files the riffle shows */}
+      {preload && (
+        <div aria-hidden="true" className="pointer-events-none absolute size-px overflow-hidden opacity-0">
+          {pages.map((media, i) =>
+            media?.src ? (
+              <Image
+                key={i}
+                src={media.src}
+                alt=""
+                fill
+                sizes="(max-width: 767px) 100vw, 1120px"
+                loading="eager"
+                onLoad={onOptimisedLoad}
+              />
+            ) : null,
+          )}
+        </div>
+      )}
+
       {/* the calendar: centred, sized to fit the viewport height as well as the width */}
       <div
         className="mx-auto w-full"
         style={{ maxWidth: "min(1120px, calc((100svh - 260px) * 680 / 482))" }}
       >
         <div
+          ref={frameRef}
           tabIndex={0}
           role="group"
           aria-roledescription="calendar"
@@ -548,7 +846,7 @@ export default function CalendarFlip({
           className="relative cursor-pointer touch-pan-y outline-none select-none focus-visible:ring-1 focus-visible:ring-[#38362e]/40"
           style={{ perspective: "2600px", perspectiveOrigin: "50% 30%" }}
         >
-          {/* its shadow on the wall — ambient, contact and edge, like the flip book */}
+          {/* its shadow on the wall - ambient, contact and edge, like the flip book */}
           {[
             { bottom: "-6%", height: "13%", blur: 30, a: 0.2 },
             { bottom: "-1.6%", height: "4.5%", blur: 8, a: 0.3 },
@@ -612,7 +910,7 @@ export default function CalendarFlip({
               />
             )}
 
-            {/* the turning page — a curved surface made of nested strips */}
+            {/* the turning page - a curved surface made of nested strips */}
             {turn && ph > 0 && (
               <div
                 ref={leafRef}
@@ -639,7 +937,7 @@ export default function CalendarFlip({
             )}
           </div>
 
-          {/* the wire binding along the top edge — outside the 3D context so it always stays in front */}
+          {/* the wire binding along the top edge - outside the 3D context so it always stays in front */}
           <Binding />
         </div>
 

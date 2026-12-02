@@ -1,7 +1,8 @@
 import { cn } from "@/lib/utils";
 import { exultDigital as d } from "@/lib/constants";
 import Lines from "../Lines";
-import { TextColumnsRow, TrioImageRow, WideImageRow } from "../ImageRows";
+import { TextColumnsRow, WideImageRow } from "../ImageRows";
+import CollateralCarousel from "../medtech/CollateralCarousel";
 import { t } from "../styles";
 
 export default function DigitalSection() {
@@ -31,7 +32,7 @@ export default function DigitalSection() {
 
       <WideImageRow media={d.wide} className="xl:pt-48 xl:pb-52" imageClassName="xl:h-1050" />
       <TextColumnsRow left={d.left} right={d.right} />
-      <TrioImageRow items={d.trio} />
+      <CollateralCarousel items={d.trio} label="Dashboard UI" />
     </section>
   );
 }

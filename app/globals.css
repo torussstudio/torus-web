@@ -15,6 +15,7 @@
 :root {
   --background: #f9f5ec;
   --page-paper: #f9f5ec;
+  --page-band: #f2ecdf;
   --foreground: #171717;
 }
 
@@ -142,4 +143,47 @@ html.lenis body {
     visibility: hidden;
     opacity: 0;
   }
+}
+
+/* Loading states for slow photos / videos (set by components/common/MediaLoading).
+   Photos get a moving shimmer, videos a spinning ring. */
+[data-loading]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-loading="image"]::after {
+  inset: 0;
+  background-color: rgb(56 54 46 / 0.07);
+  background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.6) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: media-shimmer 1.4s linear infinite;
+}
+
+[data-loading="video"]::after {
+  top: calc(50% - 22px);
+  left: calc(50% - 22px);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 3px solid rgb(255 255 255 / 0.45);
+  border-top-color: #3da32e;
+  box-shadow: 0 0 12px rgb(0 0 0 / 0.25);
+  animation: media-spin 0.8s linear infinite;
+}
+
+@keyframes media-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+@keyframes media-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-loading="image"]::after { animation: none; background-image: none; }
+  [data-loading="video"]::after { animation-duration: 2s; }
 }

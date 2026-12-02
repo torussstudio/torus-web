@@ -12,7 +12,7 @@ const note = [
   "Keeping strategy, design, digital,",
   "communication, and art close together",
   "allows us to see the larger system, and build",
-  "solutions that work coherently across it.",
+  "solutions that work coherently across\u00a0it.",
 ];
 
 /**
@@ -28,7 +28,7 @@ export default function DisciplineSection() {
       data-fx="discipline"
       className={cn(
         h.inner,
-        "grid grid-cols-1 border-b md:grid-cols-[1fr_1fr] xl:h-785 xl:grid-cols-[922fr_998fr]",
+        "grid grid-cols-1 border-b md:grid-cols-[1fr_1fr] xl:h-[min(calc(var(--spacing)*785),max(540px,calc(100svh-var(--spacing)*81)))] xl:grid-cols-[922fr_998fr]",
       )}
     >
       {/* LEFT — heading inside the half circle */}
@@ -70,7 +70,7 @@ export default function DisciplineSection() {
               data-fx="discipline-point"
               className={cn(
                 h.body,
-                "relative flex items-center gap-20 xl:gap-51",
+                "relative flex items-center gap-20 max-xl:text-pretty xl:gap-51",
                 i === 1 && "xl:mt-41",
                 i === 2 && "xl:mt-55",
               )}
@@ -97,7 +97,7 @@ export default function DisciplineSection() {
           ))}
         </ul>
 
-        <p data-fx="discipline-note" className={cn(h.body, "mt-36 max-w-[460px] xl:mt-89 xl:max-w-none")}>
+        <p data-fx="discipline-note" className={cn(h.body, "mt-36 max-w-[460px] max-xl:text-pretty xl:mt-89 xl:max-w-none")}>
           <Lines lines={note} />
         </p>
       </div>

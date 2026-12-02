@@ -19,7 +19,7 @@ const tagLine = (tags: string[]) =>
 
 export default function ArchiveSection() {
   return (
-    <section className={h.inner}>
+    <section id="selected-archive" className={h.inner}>
       {/* HEADER */}
       {/* same columns as the project rows, so the intro lines up with the text column below */}
       <div className="grid grid-cols-1 items-center gap-16 border-b py-48 md:grid-cols-[1fr_1fr] md:gap-0 md:py-64 xl:grid-cols-[922fr_998fr] xl:py-60">
@@ -44,7 +44,6 @@ export default function ArchiveSection() {
 
               <Media
                 media={{ src: work.image, alt: work.title }}
-                reveal={false}
                 className="aspect-[692/490] h-auto xl:aspect-auto xl:h-490 xl:w-692"
                 sizes="(max-width: 767px) 100vw, 40vw"
               />

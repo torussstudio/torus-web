@@ -25,8 +25,14 @@ const nextConfig: NextConfig = {
     const imageCacheHeaders = [
       { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
     ];
+    const mediaCacheHeaders = [
+      { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+    ];
     return [
       { source: "/optimized/:path*", headers: imageCacheHeaders },
+      // names here are not content-hashed: cache for a day, then refresh quietly
+      { source: "/videos/:path*", headers: mediaCacheHeaders },
+      { source: "/images/:path*", headers: mediaCacheHeaders },
       { source: "/responsive/:path*", headers: imageCacheHeaders },
     ];
   },
