@@ -17,7 +17,7 @@ export const studioHero = {
   place: "Palakkad, Kerala",
   title: ["An independent multidisciplinary", "creative studio from Palakkad, Kerala."],
   est: "Est. 2017",
-  image: { src: "/videos/studio/studio-hero-poster.jpg", video: "/videos/studio/studio-hero-v2.mp4", alt: "A walk through the Toruss studio" } as ArchiveMedia,
+  image: { src: "/videos/studio/studio-hero-poster.jpg", video: "/videos/studio/studio-hero-v3.mp4", alt: "A walk through the Toruss studio" } as ArchiveMedia,
   points: [
     { heading: ["Toruss was founded in", "2017 as a small design", "practice."] },
     {
