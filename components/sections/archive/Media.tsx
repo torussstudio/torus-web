@@ -33,6 +33,9 @@ export default function Media({
 
   return (
     <div
+      // MediaLoading adds data-loading (and sometimes an inline position) to this box in the
+      // browser, which can land before the page hydrates; that is expected, not a bug
+      suppressHydrationWarning
       data-reveal={reveal ? "media" : undefined}
       className={cn(
         "relative h-full w-full overflow-hidden",

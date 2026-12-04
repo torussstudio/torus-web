@@ -21,7 +21,7 @@ export default function StudioHero() {
 
       {/* TEXT */}
       <div data-fx="hero-text" className="max-md:contents px-24 pt-40 md:px-40 md:py-56 xl:pt-44 xl:pr-40 xl:pb-0 xl:pl-152">
-        <h1 data-intro="title" className={cn(h.h2, "max-md:order-1 max-md:px-24 max-md:pt-40 max-md:text-center max-md:text-[length:clamp(21px,6.8vw,34px)]")}>
+        <h1 data-intro="title" className={cn(h.h2, "max-md:order-1 max-md:px-24 max-md:pt-40 max-md:text-left max-md:text-[length:clamp(21px,6.8vw,34px)]")}>
           {/* two sets of breaks: phones get three even lines, desktop keeps the design's four */}
           A multidimensional <br className="hidden xl:inline" />
           studio <br className="md:hidden" />
@@ -31,7 +31,7 @@ export default function StudioHero() {
           expression.
         </h1>
 
-        <p data-intro="item" className={cn(h.body, "max-md:order-3 max-md:mx-24 max-md:text-center max-md:text-pretty mt-20 xl:mt-55 xl:max-w-700")}>
+        <p data-intro="item" className={cn(h.body, "max-md:order-3 max-md:mx-24 max-md:text-left max-md:text-pretty mt-20 xl:mt-55 xl:max-w-700")}>
           We work with businesses, founders, and institutions across branding,
           strategy, digital experiences, communication, art, and creative
           direction, bringing different disciplines together to solve complex
@@ -53,7 +53,7 @@ export default function StudioHero() {
           ))}
         </ul>
 
-        <div data-intro="item" className="max-md:order-3 max-md:mx-24 max-md:mb-40 max-md:text-center mt-36 xl:mt-73">
+        <div data-intro="item" className="max-md:order-3 max-md:mx-24 max-md:mb-40 max-md:text-left mt-36 xl:mt-73">
           <TurnLink href="/studio">Explore the studio</TurnLink>
         </div>
       </div>

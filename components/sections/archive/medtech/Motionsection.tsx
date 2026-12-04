@@ -55,7 +55,7 @@ export default function MotionSection() {
       <div className="grid grid-cols-1 border-b md:grid-cols-2 xl:grid-cols-[962fr_958fr]">
         <div className="px-24 py-36 md:px-40 md:py-56 xl:pt-114 xl:pr-0 xl:pb-114 xl:pl-154">
           <p data-reveal className={cn(t.body, "xl:max-w-680")}>
-            {d.story.before} <span className={t.accent}>{d.story.accent}</span>
+            {d.story.before} {d.story.accent}
             {d.story.after}
           </p>
         </div>

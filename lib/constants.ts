@@ -1655,7 +1655,7 @@ export const medtechMotion = keepHyphenatedWords({
     alt: "Brand story film — silhouette / shadow-puppetry style",
     tone: "dark",
   } as ArchiveMedia,
-  // row 3, left — `accent` part in maroon
+  // row 3, left
   story: {
     before: "Developed in a",
     accent: "silhouette-led style inspired by shadow puppetry",
@@ -1758,11 +1758,11 @@ export const medtechCollateral = keepHyphenatedWords({
     {
       text: "As the narrative got stronger, the brand system was extended into event videos, exhibition communication, branded environments, and partnership communication. It was adapted for major global healthcare exhibitions like the ",
     },
-    { text: "World Health Expo (WHX)", accent: true },
+    { text: "World Health Expo (WHX)" },
     {
       text: ", other conference series, workshops, conferences, industry engagements, and seasonal cultural gatherings, including ",
     },
-    { text: "Ramadhan and Suhoor", accent: true },
+    { text: "Ramadhan and Suhoor" },
     { text: "." },
   ] as { text: string; accent?: boolean }[],
 });
@@ -1838,7 +1838,6 @@ export const medtechCulture = keepHyphenatedWords({
         { text: "One of the narratives explored was " },
         {
           text: "Qatar’s landscape, culture, and journey through MedTech’s perspective",
-          accent: true,
         },
         {
           text: ", connecting the country’s places, heritage, and transformation with MedTech’s long-standing presence.",
@@ -1849,7 +1848,7 @@ export const medtechCulture = keepHyphenatedWords({
       tag: "Calendar",
       text: [
         { text: "The other explored was " },
-        { text: "The Journey of Life", accent: true },
+        { text: "The Journey of Life" },
         {
           text: ", linking MedTech’s divisions to different stages of human life and the role healthcare plays across each phase.",
         },
@@ -1862,7 +1861,7 @@ export const medtechCulture = keepHyphenatedWords({
     {
       text: "The same narrative depth extended into other brand materials. In the company brochure, the idea of ",
     },
-    { text: "MedTech as a fabric woven into Qatar", accent: true },
+    { text: "MedTech as a fabric woven into Qatar" },
     {
       text: " positioned the brand as something naturally interlaced with the country’s healthcare progress, partnerships, communities, and systems of care.",
     },
@@ -1899,7 +1898,7 @@ export const medtechReflections = keepHyphenatedWords({
   lead: "MedTech was one of those projects that slowly opened up in layers. It allowed us to explore how a brand system can be shaped through one central story.",
   note: [
     { text: "The idea of " },
-    { text: "Journey", accent: true },
+    { text: "Journey" },
     {
       text: " did not remain as a theme in the background. It gradually informed the narrative, visual language, motion, cultural communication, company profile, events, and everyday brand applications. Each layer opened a different way to express MedTech’s legacy and its relationship with Qatar.",
     },

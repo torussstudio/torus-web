@@ -84,11 +84,11 @@ export default function Footer({
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-8 py-20 text-center font-clashlight text-[12px] tracking-[0.1em] text-[#898a8a] uppercase transition-colors xl:tracking-[0.135em] duration-200 hover:text-[#38362e] md:gap-8 md:py-28 md:text-[14px] xl:gap-10 xl:py-0 xl:text-[length:max(14px,calc(var(--spacing)*20))]"
+                      className="flex items-center justify-center gap-8 py-20 text-center font-clashlight text-[12px] tracking-[0.1em] text-[#4a4943] uppercase transition-colors xl:tracking-[0.135em] duration-200 hover:text-[#38362e] md:gap-8 md:py-28 md:text-[14px] xl:gap-10 xl:py-0 xl:text-[length:max(14px,calc(var(--spacing)*20))]"
                     >
                       <s.icon
                         aria-hidden="true"
-                        className="size-10 shrink-0 md:size-12 lg:size-14 xl:size-[max(14px,calc(var(--spacing)*19))]"
+                        className="size-16 shrink-0 md:size-16 lg:size-18 xl:size-[max(18px,calc(var(--spacing)*22))]"
                       />
                       {s.label}
                     </a>
